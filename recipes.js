@@ -373,7 +373,7 @@ window.RECIPES = [
           "200 g tofu/kuřecích prs",
           "4 lžíce kukuřičného škrobu + sůl, pepř a paprika",
           "5 lžic rostlinného mléka",
-          "½ hrnku (50 g) strouhanky",
+          "½ hrnku (50 g) strouhanky - nejlépe panko",
           "Olej na smažení",
         ]
       }

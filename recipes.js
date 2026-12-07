@@ -469,8 +469,7 @@ window.RECIPES = [
     title: "Pečený cheesecake",
     category: "DEZERT · PEČENÝ",
     facts: [
-      ["Pečení", "15 min při 180 °C + 50 min při 120 °C"],
-      ["Porce", "cca 12 dílků (odhad)"]
+      ["Pečení", "15 min při 180 °C + 50 min při 120 °C"]
     ],
     ingredients: [
       {

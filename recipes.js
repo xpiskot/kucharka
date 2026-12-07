@@ -430,10 +430,9 @@ window.RECIPES = [
   {
     id: "011",
     title: "Domácí kuřecí döner",
-    category: "RYCHLÉ JÍDLO · DÖNER",
+    category: "HLAVNÍ JÍDLO · DÖNER",
     facts: [
-      ["Porce", "2 dönery"],
-      ["Příprava", "cca 5 min"]
+      ["Porce", "2 kebaby"],
     ],
     ingredients: [
       {
@@ -459,7 +458,7 @@ window.RECIPES = [
       "Kuřecí nakrájej (popř. opeč v celku), okořeň gyrosovým kořením a chilli vločkami a krátce opeč na pánvi.",
       "Placky nahřej, naplň masem, zeleninou a zelím, přidej jogurtovou omáčku."
     ],
-    tip: "Jako vylepšení lze přidat sýr - například feta.",
+    tip: "Jako vylepšení lze přidat sýr - například fetu.",
     nutrition: "Orientačně na 1 döner: 697 kcal · B 45 g · T 6 g · S 112 g.",
     image: ""
   },

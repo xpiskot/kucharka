@@ -345,7 +345,7 @@ window.RECIPES = [
     title: "Katsu Curry - Chicken/Tofu",
     category: "HLAVNÍ JÍDLO · NUDLE",
     facts: [
-      ["Porce", "3"]
+      ["Porce", "2"]
     ],
     ingredients: [
       {
@@ -370,7 +370,7 @@ window.RECIPES = [
       {
         group: "Příprava masa/tofu",
         items: [
-          "200 g tofu/kuřecí prso",
+          "200 g tofu/kuřecích prs",
           "4 lžíce kukuřičného škrobu + sůl, pepř a paprika",
           "5 lžic rostlinného mléka",
           "½ hrnku (50 g) strouhanky",
@@ -384,7 +384,7 @@ window.RECIPES = [
       "Zalij vývarem, přidej sójovou omáčku, kečup, popř. přidej agáve nebo javorový sirup a podle chuti osol.",
       "Vař, dokud omáčka nezhoustne. Pak přidej nudle a promíchej je v omáčce.",
       "Kukuřičný škrob smíchej se solí, pepřem a paprikou.",
-      "Tofu/kuřecí maso obaluj postupně ve škrobu, rostlinném mléce, znovu ve škrobu, znovu v mléce a nakonec ve strouhance.",
+      "Tofu rozpul (popř. kuřecí maso) a obaluj postupně ve škrobu, rostlinném mléce, znovu ve škrobu, znovu v mléce a nakonec ve strouhance.",
       "Smaž dozlatova do křupava a podávej na nudlích v curry omáčce."
     ],
     tip: "Podle chuti přidej vejce na tvrdo, jarní cibulku nebo další zeleninu.",

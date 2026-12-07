@@ -340,4 +340,127 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 porci: 750 kcal · B 53,5 g · T 27,4 g · S 75,3 g. Výpočet pro kuřecí variantu, bez přidaného oleje; jarní cibulka a sezam nejsou započítány.",
     image: ""
   },
+    {
+    id: "009",
+    title: "Katsu Curry - Chicken/Tofu",
+    category: "HLAVNÍ JÍDLO · NUDLE",
+    facts: [
+      ["Porce", "3"]
+    ],
+    ingredients: [
+      {
+        group: "Omáčka",
+        items: [
+          "1 cibule",
+          "2 stroužky česneku",
+          "kousek zázvoru velikosti palce",
+          "1 mrkev",
+          "1 paprika",
+          "3 lžíce másla (na smažení)",
+          "4 lžíce (50 g) mouky",
+          "1½ lžíce kari prášku",
+          "750 ml zeleninového vývaru",
+          "1 lžíce sójové omáčky",
+          "1 lžíce kečupu",
+          "Volitelné - 1 lžíce agáve nebo javorového sirupu pro sladší chuť",
+          "Sůl – dle chuti",
+          "200 g udon nudlí (nebo jiných předvařených nudlí)"
+        ]
+      },
+      {
+        group: "Příprava masa/tofu",
+        items: [
+          "200 g tofu/kuřecí prso",
+          "4 lžíce kukuřičného škrobu + sůl, pepř a paprika",
+          "5 lžic rostlinného mléka",
+          "½ hrnku (50 g) strouhanky",
+          "Olej na smažení",
+        ]
+      }
+    ],
+    steps: [
+      "Cibuli, česnek, zázvor, mrkev a papriku nakrájej a orestuj na 3 lžících veganského másla.",
+      "Vsyp mouku a kari a promíchej.",
+      "Zalij vývarem, přidej sójovou omáčku, kečup, popř. přidej agáve nebo javorový sirup a podle chuti osol.",
+      "Vař, dokud omáčka nezhoustne. Pak přidej nudle a promíchej je v omáčce.",
+      "Kukuřičný škrob smíchej se solí, pepřem a paprikou.",
+      "Tofu/kuřecí maso obaluj postupně ve škrobu, rostlinném mléce, znovu ve škrobu, znovu v mléce a nakonec ve strouhance.",
+      "Smaž dozlatova do křupava a podávej na nudlích v curry omáčce."
+    ],
+    tip: "Podle chuti přidej vejce na tvrdo, jarní cibulku nebo další zeleninu.",
+    nutrition: "Orientačně na 1 porci (z 3): cca 530 kcal · B 17 g · T 20 g · S cca 70 g. Bez oleje na smažení tofu.",
+    image: ""
+  },
+  {
+    id: "010",
+    title: "Pálivé arašídové udon nudle",
+    category: "HLAVNÍ JÍDLO · NUDLE",
+    facts: [
+      ["Porce", "1"]
+    ],
+    ingredients: [
+      {
+        group: "",
+        items: [
+          "1 balení korejských udon nudlí (200-250 g čerstvých pšeničných nudlí)",
+          "3 lžíce arašídového másla",
+          "1½ lžíce sójové omáčky",
+          "1 lžíce čínského černého octa (jde i jiný ocet)",
+          "2 stroužky česneku",
+          "kousek zázvoru (cca 1 cm)",
+          "2 lžíce chilli oleje",
+          "1½ lžíce cukru",
+          "¼ lžičky sečuánského chilli prášku (jdou i chilli vločky)",
+          "3 lžíce vody z vaření nudlí",
+          "Jarní cibulka",
+          "Arašídy"
+        ]
+      }
+    ],
+    steps: [
+      "Nudle uvař podle návodu a odlož si 4 lžíce vody z vaření.",
+      "Arašídové máslo, sójovou omáčku, ocet, prolisovaný česnek, nastrouhaný zázvor, chilli olej, cukr a sečuánský chilli prášek promíchej v míse.",
+      "Přidej vodu z nudlí a zamíchej do hladké omáčky.",
+      "Uvařené nudle promíchej s omáčkou a ihned podávej."
+    ],
+    tip: "Pro pálivější verzi pokapeme chilli olejem při podávání.",
+    nutrition: "Orientačně s běžnou porcí cca 250 g nudlí: cca 870 kcal · B 19 g · T 42 g · S 100 g.",
+    image: ""
+  },
+  {
+    id: "011",
+    title: "Domácí kuřecí döner",
+    category: "RYCHLÉ JÍDLO · DÖNER",
+    facts: [
+      ["Porce", "2 dönery"],
+      ["Příprava", "cca 5 min"]
+    ],
+    ingredients: [
+      {
+        group: "",
+        items: [
+          "2 placky - Fladenbrot/Flatbread/Dönner",
+          "1 velké rajče",
+          "½ okurky",
+          "½ červené cibule",
+          "1 stroužek česneku",
+          "250 g kuřecího masa",
+          "4 listy červeného/bílého zelí",
+          "250 g jogurtu",
+          "½ citronu",
+          "Petržel",
+          "Sůl, chilli vločky, gyrosové koření"
+        ]
+      }
+    ],
+    steps: [
+      "Rajče, okurku a cibuli nakrájej, červené zelí nakrájej na tenké proužky.",
+      "Jogurt smíchej s prolisovaným česnekem, šťávou z půl citronu, nasekanou petrželkou a solí.",
+      "Kuřecí nakrájej (popř. opeč v celku), okořeň gyrosovým kořením a chilli vločkami a krátce opeč na pánvi.",
+      "Placky nahřej, naplň masem, zeleninou a zelím, přidej jogurtovou omáčku."
+    ],
+    tip: "Jako vylepšení lze přidat sýr - například feta.",
+    nutrition: "Orientačně na 1 döner: 697 kcal · B 45 g · T 6 g · S 112 g.",
+    image: ""
+  },
 ];

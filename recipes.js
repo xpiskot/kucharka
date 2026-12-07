@@ -464,4 +464,52 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 döner: 697 kcal · B 45 g · T 6 g · S 112 g.",
     image: ""
   },
+  {
+    id: "012",
+    title: "Pečený cheesecake",
+    category: "DEZERT · PEČENÝ",
+    facts: [
+      ["Pečení", "15 min při 180 °C + 50 min při 120 °C"],
+      ["Porce", "cca 12 dílků (odhad)"]
+    ],
+    ingredients: [
+      {
+        group: "Korpus",
+        items: [
+          "200 g máslových sušenek",
+          "cca 70 g másla (¼ balení)"
+        ]
+      },
+      {
+        group: "Náplň",
+        items: [
+          "1 kg Philadelphie",
+          "3 vejce",
+          "150 g cukru",
+          "80 ml smetany ke šlehání"
+        ]
+      },
+      {
+        group: "Na pečení a ozdobu",
+        items: [
+          "1 sklenice vody na druhý plech pro vysokou vhlkost při pečení.",
+          "Zbytek smetany ke šlehání vyšlehej a dej na vrch.",
+          "Posyp dle chuti."
+        ]
+      }
+    ],
+    steps: [
+      "Sušenky nadrť a smíchej s máslem. Směs natlač do formy a utlač.",
+      "Philadelphii, cukr a smetanu pomalu míchej, ať se vše spojí. Nešlehej. Vejce přidávej po jednom.",
+      "Náplň nalij na sušenky a nech aspoň 5 minut odstát. Pak několikrát lehce pohni formou dokola, aby vyšly bublinky.",
+      "Troubu nastav na 180 °C (když ji nemůžeš nastavit přesně, raději méně než více). Na druhý plech přidej sklenici vody pro zvýšení vlhkosti v troubě.",
+      "Dort peč 15 minut, pak sniž teplotu na 120 °C a peč ještě 50 minut.",
+      "Troubu během pečení neotvírej, jinak unikne pára a dort nebude vláčný, ale suchý.",
+      "Troubu vypni, dort vyndej a nech vychladnout při pokojové teplotě. Potom ho dej do lednice.",
+      "Nahoru dej vyšlehanou zbylou smetanu a posyp čímkoli, co máš doma."
+    ],
+    tip: "",
+    nutrition: "Orientačně na 1 z 12 dílků: cca 420 kcal · B 8 g · T 30 g · S 28 g. Celý dort: cca 5 000 kcal (B 92 g · T 363 g · S 338 g), s plnotučnou Philadelphií, bez ozdoby ze šlehačky.",
+    image: ""
+  },
 ];

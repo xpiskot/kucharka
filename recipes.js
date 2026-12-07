@@ -409,19 +409,21 @@ window.RECIPES = [
           "2 stroužky česneku",
           "kousek zázvoru (cca 1 cm)",
           "2 lžíce chilli oleje",
-          "1½ lžíce cukru",
-          "¼ lžičky sečuánského chilli prášku (jdou i chilli vločky)",
+          "lžička sesamového oleje",
+          "1½ lžíce cukru/medu",
+          "¼ lžičky sečuánského chilli",
           "3 lžíce vody z vaření nudlí",
           "Jarní cibulka",
-          "Arašídy"
+          "Arašídy",
+          "Sesamové semínka"
         ]
       }
     ],
     steps: [
       "Nudle uvař podle návodu a odlož si 4 lžíce vody z vaření.",
-      "Arašídové máslo, sójovou omáčku, ocet, prolisovaný česnek, nastrouhaný zázvor, chilli olej, cukr a sečuánský chilli prášek promíchej v míse.",
+      "Arašídové máslo, sójovou omáčku, ocet, prolisovaný česnek, nastrouhaný zázvor, chilli a sesamový olej, cukr/med a sečuánské chilli promíchej v míse.",
       "Přidej vodu z nudlí a zamíchej do hladké omáčky.",
-      "Uvařené nudle promíchej s omáčkou a ihned podávej."
+      "Uvařené nudle promíchej s pmáčkou, posyp jarní cibulkou, sesamovými semínky a arašídy a ihned podávej."
     ],
     tip: "Pro pálivější verzi pokapeme chilli olejem při podávání.",
     nutrition: "Orientačně s běžnou porcí cca 250 g nudlí: cca 870 kcal · B 19 g · T 42 g · S 100 g.",

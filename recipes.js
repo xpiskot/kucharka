@@ -511,4 +511,49 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 z 12 dílků: cca 420 kcal · B 8 g · T 30 g · S 28 g. Celý dort: cca 5 000 kcal (B 92 g · T 363 g · S 338 g), s plnotučnou Philadelphií, bez ozdoby ze šlehačky.",
     image: ""
   },
+    {
+    id: "013",
+    title: "Makové halušky z jogurtového těsta s dušenými jablky",
+    category: "SLADKÉ JÍDLO · HALUŠKY",
+    facts: [
+      ["Porce", "cca 4"]
+    ],
+    ingredients: [
+      {
+        group: "Těsto",
+        items: [
+          "400 g bílého jogurtu (nejraději 10% smetanový; na odlehčenou verzi jde i řecký)",
+          "1 vejce",
+          "1 lžička soli",
+          "120 g hladké mouky",
+          "120 g pšeničné krupice (nebo jen mouka)"
+        ]
+      },
+      {
+        group: "Na dokončení",
+        items: [
+          "Mák, cukr a máslo – dle chuti, nešetři"
+        ]
+      },
+      {
+        group: "Dušená jablka",
+        items: [
+          "3 větší jablka",
+          "kostička másla",
+          "20-40g skořicového cukru"
+        ]
+      }
+    ],
+    steps: [
+      "Jogurt, vejce a sůl smíchej. Pak přidej mouku a krupici.",
+      "Těsto nech chvíli odstát.",
+      "Těsto protlač přes haluškovač do vroucí osolené vody.",
+      "Vař, dokud halušky nevyplavou na povrch.",
+      "Uvařené halušky smíchej s máslem, mákem a cukrem.",
+      "Jablka nakrájej na plátky a podus na trošce másla se skořicovým cukrem a podávej k haluškám."
+    ],
+    tip: "Jogurtové těsto se hodí i na bryndzové halušky.",
+    nutrition: "Orientačně na 1 porci (z 4): cca 780 kcal · B 16 g · T 38 g · S 93 g.",
+    image: ""
+  },
 ];

@@ -556,4 +556,62 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 porci (z 4): cca 780 kcal · B 16 g · T 38 g · S 93 g.",
     image: ""
   },
+    {
+    id: "014",
+    title: "Marry Me krevetové těstoviny",
+    category: "HLAVNÍ JÍDLO · TĚSTOVINY",
+    facts: [
+      ["Porce", "3"],
+      ["Příprava", "10 min"],
+      ["Vaření", "30 min"]
+    ],
+    ingredients: [
+      {
+        group: "Krevety",
+        items: [
+          "200 g velkých krevet (loupaných, bez střívka)",
+          "½ lžíce uzené papriky",
+          "¾ lžíce italského koření",
+          "¼ lžičky černého pepře",
+          "¾ lžičky soli",
+          "1½ lžíce oleje ze sklenice se sušenými rajčaty"
+        ]
+      },
+      {
+        group: "Omáčka",
+        items: [
+          "3 lžíce rajčatového protlaku",
+          "cca 60 g nakrájených sušených rajčat",
+          "1 lžíce italského koření",
+          "⅓ lžičky sladké uzené papriky",
+          "½ lžičky soli",
+          "¾ lžičky sušené bazalky",
+          "cca 60g nasekaného špenátu nebo petrželové naťi",
+          "2 lžíce másla",
+          "2 lžíce nadrobno nasekané cibule",
+          "2 lžíce nadrobno nasekaného česneku",
+          "250 ml zeleninového vývaru",
+          "100 ml smetany ke šlehání",
+          "cca 100 g strouhaného parmazánu",
+          "Čerstvá bazalka na ozdobu"
+        ]
+      },
+      {
+        group: "Těstoviny",
+        items: ["200 g penne"]
+      }
+    ],
+    steps: [
+      "Penne uvař v osolené vodě na skus podle návodu na obalu a scedi.",
+      "Krevety promíchej s paprikou, italským kořením, solí a pepřem, aby byly rovnoměrně obalené.",
+      "Krevety opékej na oleji ze sušených rajčat na středním ohni cca 2 minuty z každé strany, až jsou neprůsvitné, růžové a stočené do tvaru C. Přepečené se stáčejí do tvaru O.",
+      "Krevety odlož stranou vychladnout.",
+      "Na stejné pánvi rozpusť máslo na mírně středním ohni. Přidej česnek, cibuli, sušená rajčata, protlak, italské koření, papriku, sůl a sušenou bazalku. Restuj cca 2 minuty.",
+      "Vmíchej přidej vývar, smetanu a špenát/petrželovou nať. Vař cca 5 minut, až omáčka zhoustne. Vmíchej parmazán, dokud se nerozpustí.",
+      "Jemně vmíchej scezené těstoviny, přidej krevety a opatrně znovu promíchej. Ozdob čerstvou bazalkou a posypej parmezánem."
+    ],
+    tip: "Místo krevet jde použít například i kuře. Samožřejmostí je použití i jiných těstovin, dle chuti.",
+    nutrition: "Orientačně na 1 porci: cca 590 kcal · B 31 g · T 30 g · S 53 g.",
+    image: ""
+  },
 ];

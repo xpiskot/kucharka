@@ -614,4 +614,43 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 porci: cca 590 kcal · B 31 g · T 30 g · S 53 g.",
     image: ""
   },
+  {
+    id: "015",
+    title: "Pečené kuřecí strips obalené v cornflakes",
+    category: "HLAVNÍ JÍDLO · KUŘE",
+    facts: [
+      ["Porce", "3-4"],
+      ["Pečení", "25 min při 180 °C"]
+    ],
+    ingredients: [
+      {
+        group: "Kuře",
+        items: [
+          "650 g kuřecího masa (strips)",
+          "cca 190 g řeckého jogurtu",
+          "cca 200 g cornflakes",
+          "Paprika, sůl, granulovaný česnek, chilli vločky"
+        ]
+      },
+      {
+        group: "Dip",
+        items: [
+          "50 g řeckého jogurtu",
+          "10 g light majonézy",
+          "10–15 g sriracha (podle toho, jak ostré to chceš)",
+          "Dle chuti lze přidat česnek a bylinky"
+        ]
+      }
+    ],
+    steps: [
+      "Kuřecí strips obal jogurtem a veškerým kořením.",
+      "V jiné míse rozdrť cca 200 g cornflakes a přidej do nich stejné koření.",
+      "Kuře obal v rozdrcených cornflakes.",
+      "Rozlož na plech vyložený pečicím papírem a peč v troubě při 180 °C 25 minut.",
+      "Podáváme s dipem a přílohou dle libosti - zelenina, salát, pečené brambory nebo hranolky"
+    ],
+    tip: "Místo sriracha dipu se velmi hodi také wasabi dip (sriracha se nahradí wasabi pastou)",
+    nutrition: "Orientačně na 1 porci bez přílohy: cca 405 kcal · B 59 g · T 3 g · S 31 g. Dip: 56 kcal · B 5 g.",
+    image: ""
+  },
 ];

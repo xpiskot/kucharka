@@ -589,11 +589,11 @@ window.RECIPES = [
           "cca 60g nasekaného špenátu nebo petrželové naťi",
           "2 lžíce másla",
           "2 lžíce nadrobno nasekané cibule",
-          "2 lžíce nadrobno nasekaného česneku",
+          "2-3 stroužky nadrobno nasekaného česneku",
           "250 ml zeleninového vývaru",
           "100 ml smetany ke šlehání",
           "cca 100 g strouhaného parmazánu",
-          "Čerstvá bazalka na ozdobu"
+          "Čerstvá bazalka a parmezán na ozdobu"
         ]
       },
       {

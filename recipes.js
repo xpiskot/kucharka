@@ -653,4 +653,43 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 porci bez přílohy: cca 405 kcal · B 59 g · T 3 g · S 31 g. Dip: 56 kcal · B 5 g.",
     image: ""
   },
+    {
+    id: "017",
+    title: "Obalované šťavnaté žampiony z trouby",
+    category: "BEZMASÉ JÍDLO · Z TROUBY",
+    facts: [
+      ["Porce", "3"],
+      ["Příprava", "20 min"],
+      ["Pečení", "cca 30 min"]
+    ],
+    ingredients: [
+      {
+        group: "",
+        items: [
+          "500 g žampionů",
+          "3 vejce",
+          "Strouhanka na obalení",
+          "Sůl",
+          "Mletý pepř",
+          "Sladká mletá paprika – dle chuti",
+          "Sušený česnek",
+          "Olej",
+          "Parmazán",
+          "Petrželová nať"
+        ]
+      }
+    ],
+    steps: [
+      "Žampiony očisti a ty větší rozpul. NOžičky můžeš nechat nebo odstranit, záleží na osobní preferenci.",
+      "Připrav 2 misky: v první rozšlehej vejce, osol, opepři a přidej sušený česnek a sladkou papriku, v druhé smíchej strouhanku s parmezánem.",
+      "Každý klobouk obal postupně ve vejci a ve strouhance, nejlepší je toto zopakovat, aby měl každý žampion 2 vrstvy.",
+      "Troubu předehřej na 200 °C. Plech vyložený pečicím papírem lehce potři olejem nebo sádlem.",
+      "Obalené klobouky rozlož v jedné vrstvě, potři nebo pokapej trochou oleje a posyp petrželovou natí",
+      "Peč asi 30 minut, až budou zlatavé.",
+      "Podávej například s vařenými bramborami a oblíbeným dipem."
+    ],
+    tip: "Do strouhanky můžeš přidat různé koření pro různé ochucení.",
+    nutrition: "Orientačně na 1 porci: cca 280 kcal · B 13 g · T 12 g · S 25 g.",
+    image: ""
+  },
 ];

@@ -654,7 +654,7 @@ window.RECIPES = [
     image: ""
   },
     {
-    id: "017",
+    id: "016",
     title: "Obalované šťavnaté žampiony z trouby",
     category: "BEZMASÉ JÍDLO · Z TROUBY",
     facts: [

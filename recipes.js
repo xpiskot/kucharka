@@ -692,4 +692,42 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 porci: cca 280 kcal · B 13 g · T 12 g · S 25 g.",
     image: ""
   },
+    {
+    id: "017",
+    title: "Špagety aglio, olio e peperoncino",
+    category: "HLAVNÍ JÍDLO · TĚSTOVINY",
+    facts: [
+      ["Porce", "3"],
+      ["Příprava", "5 min"],
+      ["Vaření", "15 min"]
+    ],
+    ingredients: [
+      {
+        group: "",
+        items: [
+          "350 g silnějších špaget",
+          "5 stroužků česneku",
+          "Chilli paprička/Chilli vločky",
+          "Petrželka – dle chuti",
+          "70 ml extra panenského olivového oleje",
+          "Parmezán",
+          "Sůl"
+        ]
+      }
+    ],
+    steps: [
+      "Česnek oloupeja můžeš ho buť otřít/vylisovat nebo nakrájet na plátky - já osobně preferuji otěr, popř. lis.", 
+      "Pokud používáš čerstvé chilli - podélně rozkroj, podle chuti odstraň semínka (s nimi je ostřejší) a jemně nasekej.",
+      "Petrželku omyj, osuš a jemně nasekej.",
+      "Uvař špagety v osolené vroucí vodě.",
+      "Na pánvi rozehřej olej, přidej česnek a chilli a na mírně středním ohni smaž asi 5 minut. Často míchej, aby se nic nepřipálilo.",
+      "Když jsou těstoviny zhruba ze tří čtvrtin uvařené, přendej je do pánve s olejem. Odlej si cca. hrnek vody ze špaget.",
+      "Dovař je na pánvi a po troškách přidávej vodu z vaření, aby vznikla krémová emulze.",
+      "Sundej z ohně, vmíchej většinu nasekanou petrželku. Posyp nastrouhaným parmezánem a podávej."
+    ],
+    tip: "Použij kvalitní extra panenský olivový olej, jídlo má jen pár surovin.",
+         "Na kvalitě špaget velmi záleží - značky jako Rummo nebo La Molisana jsou lepší kvůli poréznosti a hrubšímu povrchu, který lépe drží omáčku.",
+    nutrition: "Orientačně na 1 porci: cca 500 kcal · B 13 g · T 21 g · S 75 g.",
+    image: ""
+  },
 ];

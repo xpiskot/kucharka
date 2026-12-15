@@ -725,8 +725,7 @@ window.RECIPES = [
       "Dovař je na pánvi a po troškách přidávej vodu z vaření, aby vznikla krémová emulze.",
       "Sundej z ohně, vmíchej většinu nasekanou petrželku. Posyp nastrouhaným parmezánem a podávej."
     ],
-    tip: "Použij kvalitní extra panenský olivový olej, jídlo má jen pár surovin.",
-         "Na kvalitě špaget velmi záleží - značky jako Rummo nebo La Molisana jsou lepší kvůli poréznosti a hrubšímu povrchu, který lépe drží omáčku.",
+    tip: "Použij kvalitní extra panenský olivový olej, jídlo má jen pár surovin. Na kvalitě špaget velmi záleží - značky jako Rummo nebo La Molisana jsou lepší kvůli poréznosti a hrubšímu povrchu, který lépe drží omáčku.",
     nutrition: "Orientačně na 1 porci: cca 500 kcal · B 13 g · T 21 g · S 75 g.",
     image: ""
   },

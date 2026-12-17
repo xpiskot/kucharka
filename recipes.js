@@ -729,4 +729,173 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 porci: cca 500 kcal · B 13 g · T 21 g · S 75 g.",
     image: ""
   },
+    {
+    id: "018",
+    title: "Chicken fajita",
+    category: "HLAVNÍ JÍDLO · Z TROUBY",
+    facts: [
+      ["Pečení", "20 min + 5 min se sýrem"],
+      ["Trouba", "200 °C horký vzduch"]
+    ],
+    ingredients: [
+      {
+        group: "Základ",
+        items: [
+          "600 g kuřecích prsou na proužky",
+          "3 papriky (červená, žlutá a zelená) na proužky",
+          "1 velká cibule na proužky",
+          "200 g žampionů na plátky",
+          "Trochu olivového oleje",
+          "Šťáva z půlky citronu",
+          "Česnek, prolisovaný",
+          "Menší, popř. i větší tortily"
+        ]
+      },
+      {
+        group: "Koření",
+        items: [
+          "1 lžička soli",
+          "1 lžička mleté papriky",
+          "1 lžička kari",
+          "1 lžička česnekového prášku",
+          "½ lžičky pepře",
+          "1 lžička římského kmínu"
+        ]
+      },
+      {
+        group: "Na zapečení",
+        items: [
+          "100 g kukuřice",
+          "150 g strouhané light mozzarelly nebo cheddaru"
+        ]
+      },
+      {
+        group: "Domácí jogurtovo-česneková omáčka",
+        items: [
+          "bílý jogurtu",
+          "1 lžička česnekového prášku a 1 čerstvý stroužek česneku",
+          "Šťáva z citronu",
+          "Koření - pepř, sůl, popř. i bilinky"
+        ]
+      }
+    ],
+    steps: [
+      "Kuřecí prsa, papriky, cibuli a žampiony dej rovnou na plech.",
+      "Přidej olivový olej, citronovou šťávu, prolisovaný česnek a všechno koření. Vše důkladně promíchej rukama.",
+      "Peč v předehřáté troubě při 200 °C (horký vzduch) cca 20 minut.",
+      "Poté navrch rozprostři kukuřici a strouhanou light mozzarellu/cheddar a zapékej dalších 5 minut, dokud se sýr neroztaví.",
+      "Udělej česnekovou omáčku a podávej s tortilami - tortily můžeš navíc zapéct."
+    ],
+    tip: "Jako další dip se velmi hodí guacamole.",
+    nutrition: "Orientačně na 1 porci: cca 500 kcal · B 62 g · T 17 g · S 24 g. Celé množství cca 2 000 kcal (B 248 g · T 68 g · S 97 g).",
+    image: ""
+  },
+  {
+    id: "019",
+    title: "Kuřecí wok se zeleninou a sójovou omáčkou",
+    category: "HLAVNÍ JÍDLO · WOK",
+    facts: [
+      ["Porce", "2"]
+    ],
+    ingredients: [
+      {
+        group: "Maso a zelenina",
+        items: [
+          "200 g kuřecích prsou",
+          "Sůl, pepř, sušený česnek",
+          "Solamyl (kukuřičný škrob) na obalení",
+          "200 g žampionů",
+          "1 střední mrkev",
+          "1 střední červená cibule",
+          "1 červená paprika",
+          "Hráškové lusky",
+          "3 stroužky česneku",
+          "Zelená část ze dvou jarních cibulek",
+          "Olej na smažení"
+        ]
+      },
+      {
+        group: "Omáčka",
+        items: [
+          "3 lžíce světlé sójové omáčky",
+          "2 lžíce tmavé sójové omáčky",
+          "Sriracha omáčka – dle chuti",
+          "150 ml vody + 2 lžičky solamylu"
+        ]
+      }
+    ],
+    steps: [
+      "Nejdříve vše nakrájej: kuřecí prsa na menší kostky, žampiony na šestiny, mrkev a papriku na silnější nudličky, cibuli na větší kousky, česnek na plátky a zelenou část jarní cibulky na kolečka.",
+      "Kuřecí maso dej do misky a promíchej se solí, pepřem a sušeným česnekem.",
+      "Zasyp solamylem a v něm hezky obal.",
+      "Wok pánev s olejem pořádně rozpal a přidej do ní obalené maso.",
+      "Maso rozprostři po dnu a nech minutu opéct.",
+      "Pak za občasného promíchávání opékej další dvě minuty.",
+      "Přidej žampiony a společně opékej další 3 minuty.",
+      "Poté přidej mrkev, cibuli, papriku a hráškové lusky a opékej další 2 minuty.",
+      "Přidej plátky česneku a opékej poslední minutu.",
+      "Dochuť omáčkami (dvěma druhy sójové a srirachou).",
+      "Zalij solamylem rozmíchaným ve vodě.",
+      "Minutu nech projít varem.",
+      "Dochuť solí, pepřem a případně i sójovou omáčkou.",
+      "Promíchej, vypni plotnu a nech 2 minuty odstát.",
+      "Na úplný závěr vmíchej zelenou část jarní cibulky a servíruj."
+    ],
+    tip: "Lze přidat i jinou zeleninu - zelí, brokolice",
+    nutrition: "Orientačně na 1 porci: cca 375 kcal · B 30 g · T 12 g · S 32 g.",
+    image: ""
+  },
+  {
+    id: "020",
+    title: "Korejské popcorn chicken",
+    category: "HLAVNÍ JÍDLO · KUŘE",
+    facts: [
+      ["Porce", "cca 2"]
+    ],
+    ingredients: [
+      {
+        group: "Kuře",
+        items: [
+          "400 g kuřecího masa",
+          "Sůl a pepř ",
+          "Česnek"
+        ]
+      },
+      {
+        group: "Těstíčko",
+        items: [
+          "½ hrnku kukuřičného nebo bramborového škrobu",
+          "¼ hrnku studené vody"
+        ]
+      },
+      {
+        group: "Omáčka",
+        items: [
+          "2 lžíce gochujangu",
+          "1 lžíce sójové omáčky",
+          "1 lžíce gochugaru (korejské chilli vločky)",
+          "1 lžíce medu nebo cukru",
+          "2 lžíce mirinu (rýžové víno)",
+          "lze přidat i česnek"
+        ]
+      },
+      {
+        group: "Další ingredience",
+        items: [
+          "Na posypání např. jarní cibulka a sezamové semínka",
+          "Příloha - např. rýže nebo zelenina"
+        ]
+      },
+    ],
+    steps: [
+      "Okořeň kuře: promíchej ho se solí, pepřem a česnekem.",
+      "Těstíčko: kukuřičný škrob a vodu rozmíchej na hustou kaši.",
+      "Smažení: těstíčko nalij ke kuřeti, přebytek nech okapat, kousky obal ještě v troše suchého kukuřičného nebo bramborového škrobu a smaž do zlatova a křupava.",
+      "Omáčka: všechny suroviny na omáčku smíchej na pánvi a 2 minuty povař, nebo dokud nemá omáčka požadovanou hustotu.",
+      "Obal a servíruj: usmažené kuře obal v omáčce. Podle chuti ozdob nepř. jarní cibulkou a sezamem."
+    ],
+    tip: "Příloha dle obliby - např. rýže nebo zelenina.",
+    nutrition: "Orientačně celé množství bez přílohy: cca 1 300 kcal (B 100 g · T 55 g · S 102 g).",
+    image: ""
+  },
 ];

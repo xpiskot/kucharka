@@ -935,4 +935,50 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 burger: cca 520 kcal · B 21 g · T 33 g · S 33 g.",
     image: ""
   },
+    {
+    id: "022",
+    title: "Snídanový bagel s vejcem, lososem a avokádem",
+    category: "SNÍDANĚ · BAGEL",
+    facts: [
+      ["Porce", "1"]
+    ],
+    ingredients: [
+      {
+        group: "Základ",
+        items: [
+          "1 bagel",
+          "1 vejce",
+          "Trochu mléka"
+        ]
+      },
+      {
+        group: "Náplň",
+        items: [
+          "Okurka",
+          "Uzený losos",
+          "Avokádo"
+        ]
+      },
+      {
+        group: "Pomazánka a dochucení",
+        items: [
+          "Philadelphia nebo cottage sýr",
+          "Kopr",
+          "Citron",
+          "Sůl a pepř"
+        ]
+      }
+    ],
+    steps: [
+      "V misce rozmíchej vejce s trochou mléka, solí a pepřem.",
+      "Bagel rozkroj na půl a dej na pánev na střední oheň.",
+      "Bagel zalij vajíčkem tak, aby bylo všude okolo bagelu.",
+      "Okurku nakrájej na plátky. Z cottage sýra nebo Philadelphie udělej pomazánku se solí, pepřem, koprem a citronem.",
+      "Hotový bagel s vajíčkem překlop z pánve přímo na talíř, obě strany bagelu potři pomazánkou, boční strany vajíčka překlop dovnitř a vlož plátky okurky, avokádo a lososa.",
+      "Podle chuti dochuť solí a pepřem, pokapej trochou citronové šťávy a překlop druhou půlku bagelu, čímž ho uzavřeš."
+    ],
+    tip: "Do vajíčka lze přidat trochu sýra.",
+    nutrition: "Orientačně na 1 bagel: cca 640 kcal · B 31 g · T 31 g · S 61 g.",
+    image: ""
+  },
 ];

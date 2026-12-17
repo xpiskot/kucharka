@@ -795,7 +795,7 @@ window.RECIPES = [
     title: "Kuřecí wok se zeleninou a sójovou omáčkou",
     category: "HLAVNÍ JÍDLO · WOK",
     facts: [
-      ["Porce", "2"]
+      ["Porce", "2-3"]
     ],
     ingredients: [
       {
@@ -841,8 +841,8 @@ window.RECIPES = [
       "Promíchej, vypni plotnu a nech 2 minuty odstát.",
       "Na úplný závěr vmíchej zelenou část jarní cibulky a servíruj."
     ],
-    tip: "Lze přidat i jinou zeleninu - zelí, brokolice",
-    nutrition: "Orientačně na 1 porci: cca 375 kcal · B 30 g · T 12 g · S 32 g.",
+    tip: "Lze přidat i jinou zeleninu - zelí, brokolice. Podáváme s řýží nebo nudlemi.",
+    nutrition: "Orientačně na 1 porci bez přílohy: cca 375 kcal · B 30 g · T 12 g · S 32 g.",
     image: ""
   },
   {

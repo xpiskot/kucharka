@@ -898,4 +898,41 @@ window.RECIPES = [
     nutrition: "Orientačně celé množství bez přílohy: cca 1 300 kcal (B 100 g · T 55 g · S 102 g).",
     image: ""
   },
+    {
+    id: "021",
+    title: "Brunch burger s avokádem, uzeným lososem a sázeným vejcem",
+    category: "BRUNCH · BURGER",
+    facts: [
+      ["Porce", "2 burgery"],
+      ["Příprava", "cca 20 min"],
+      ["Vaření", "15 min"]
+    ],
+    ingredients: [
+      {
+        group: "",
+        items: [
+          "2 brioche housky na burger",
+          "2 vejce",
+          "4 plátky uzeného lososa",
+          "1 zralé avokádo",
+          "Pár listů salátu nebo rukoly",
+          "Naložená červená cibule nebo cibulové chutney",
+          "Omáčka dle chuti - sriracha mayo, bbq, jogurtovo-majonézový dip",
+          "Sůl",
+          "Pepř",
+          "Máslo na smažení"
+        ]
+      }
+    ],
+    steps: [
+      "Avokádo nakrájej na tenké plátky.",
+      "Na pánvi rozpusť kousek másla a housky opékej řeznou stranou dolů dozlatova.",
+      "Na stejné pánvi rozpusť další kousek másla na mírně středním ohni. Opatrně rozklepni vejce a smaž 2 až 3 minuty, až jsou bílky pevné a žloutky stále tekuté.",
+      "Spodní housku potři omáčkou, přidej listy salátu, plátky avokáda, uzeného lososa a navrch sázená vejce.",
+      "Ochuť pepřem a solí."
+    ],
+    tip: "Lze přidat např. sýr, rajče nebo další ingredience dle chuti.",
+    nutrition: "Orientačně na 1 burger: cca 520 kcal · B 21 g · T 33 g · S 33 g.",
+    image: ""
+  },
 ];

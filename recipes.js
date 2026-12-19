@@ -981,4 +981,88 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 bagel: cca 640 kcal · B 31 g · T 31 g · S 61 g.",
     image: ""
   },
+    {
+    id: "023",
+    title: "Korejský okurkový salát (Oi Muchim)",
+    category: "PŘÍLOHA · SALÁT",
+    facts: [
+      ["Porce", "cca 2–3"],
+      ["Příprava", "15–20 min (bez vaření)"],
+      ["Rozležení", "10–15 min v lednici (volitelně)"]
+    ],
+    ingredients: [
+      {
+        group: "Okurky",
+        items: [
+          "200 g okurek",
+          "1 lžička soli (na vypocení vody)"
+        ]
+      },
+      {
+        group: "Zálivka",
+        items: [
+          "Trocha jarní cibulky, nadrobno nakrájené",
+          "1 stroužek česneku, prolisovaný",
+          "1/2 lžičky gochugaru (korejské chilli, dle pálivosti)",
+          "1 lžíce rýžového octa",
+          "1 lžíce sójové omáčky",
+          "½ lžíce oleje z praženého sezamu",
+          "1 lžička cukru, medu nebo javorového sirupu"
+        ]
+      },
+      {
+        group: "Na posypání",
+        items: ["1 lzička praženého sezamu"]
+      }
+    ],
+    steps: [
+      "Vypocení okurek: Okurky nakrájej na tenčí půlměsíčky nebo špalíčky. Promni je se solí a nech 5–15 minut stát, aby pustily vodu.",
+      "Osušení: Okurky krátce propláchni (pokud byly hodně osolené), slij v sítu a jemně osuš utěrkou, aby salát nebyl vodnatý.",
+      "Zálivka: V misce rozmíchej česnek, gochugaru, ocet, sójovou omáčku, sezamový olej, sladidlo a většinu jarní cibulky.",
+      "Promíchání a podávání: Zálivku vlij k okurkám, dobře promíchej a posypej sezamem a zbytkem cibulky. Podávej hned, nebo nech 10–15 minut rozležet v lednici."
+    ],
+    tip: "Pokud nemáte čas, vynechejte vypocení, i tak je salát výborný. <B>Tip na přípravu: celý proces dělám v uzaviratelné misce, abych mohl salát jednoduše protřepat a spojily se tak chutě.</B>",
+    nutrition: "Orientačně celé množství: cca 340 kcal (B 7 g · T 22 g · S 33 g), tedy při 2 porcích cca 170 kcal a při 3 porcích cca 115 kcal na porci. Počítáno se středními hodnotami z rozmezí a bez rybí omáčky.",
+    image: ""
+  },
+    {
+    id: "024",
+    title: "Vánoční kapustnica",
+    category: "POLÉVKA · VÁNOČNÍ",
+    facts: [
+      ["Porce", "6-7"],
+      ["Příprava", "10 min"],
+      ["Vaření", "60 min"]
+    ],
+    ingredients: [
+      {
+        group: "",
+        items: [
+          "1-2 klobásy podle velikosti, nejlépe 2 různé, uzené",
+          "400 g uzené plece",
+          "cca 500 g kysaného zelí",
+          "2 cibule",
+          "4 stroužky česneku",
+          "4 bobkové listy",
+          "3 lžičky mleté papriky",
+          "Mletý černý pepř",
+          "20–30 g sušených hřibů nebo 200g opečených žampionů na pánvi",
+          "2 litry vody nebo vývaru",
+          "2 lžíce vepřového sádla"
+        ]
+      }
+    ],
+    steps: [
+      "Nakrájenou cibuli pomalu osmahni na sádle. Až zesklovatí, přidej nahrubo nasekaný česnek a bobkové listy a smaž 2–3 minuty, až zavoní. Vmíchej papriku.",
+      "Přidej silněji nakrájené klobásy a nech je pustit šťávu. Vař na mírném ohni, pomalejší postup je lepší než rychlé smažení na vysokém.",
+      "Přidej kysané zelí. Můžeš ho propláchnout studenou vodou, aby bylo méně kyselé a slané, a nakrátit; autorka to nedělá.",
+      "Zelí promíchej s cibulí a klobásou, přidej uzenou plec ve větších kusech a pár minut orestuj.",
+      "Zalij vodou nebo vývarem a přiveď k varu.",
+      "Přidej houby (množství uprav podle chuti) a vař 45-60 minut.",
+      "Podávej s čerstvým chlebem, případně se zakysanou smetanou."
+    ],
+    tip: "Sušené houby můžeš před vařením namočit, chuť bude intenzivnější. Můžete přidat i brambory.",
+    nutrition: "Orientačně na 1 porci: cca 255 kcal · B 16 g · T 17 g · S 12 g.",
+    image: ""
+  },
 ];

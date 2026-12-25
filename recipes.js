@@ -1096,7 +1096,7 @@ window.RECIPES = [
       "Volitelně lze kuřecí na chvíli naložit do výše uvedeného koření, čerstvého česneku, bílého jogurtu a hořčice, bude vláčenější a chutnější. Dej na chvíli do lednice.",
       "Na středním ohni na pánev přidej cibulku, okořeň, přidej trochu cukru a nech zkaramelizovat.",
       "Když už je cibulka skoro hotová, zvedni trochu teplotu, cibulku nahrň na stranu pánve a přidej naložené maso, které opeč z obou stran. Cibuli občas promíchej, ať se nepřipeče.",
-      "Hotové maso a cibuli odeber z pánve. Pánev nech rozpálenou a dej na ni obě strany housky, ať se lehce opeče."
+      "Hotové maso a cibuli odeber z pánve. Pánev nech rozpálenou a dej na ni obě strany housky, ať se lehce opeče.",
       "Obě strany opečené housky potři hořčicí, naskládej maso a cibuli."
     ],
     tip: "Kuřrcí maso lze vyměnit i za vepřové, dle chuti.",

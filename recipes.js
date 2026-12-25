@@ -1085,6 +1085,7 @@ window.RECIPES = [
           "Sušený česnek",
           "Sladká mletá paprika",
           "Sůl",
+          "Cukr nebo med",
           "Olej na smažení",
           "Volitelně bílý jogurt na naložení masa"
         ]
@@ -1093,11 +1094,12 @@ window.RECIPES = [
     steps: [
       "Kuřecí prsa opláchni, osuš a nakrájej na steaky. Lehce naklepej, ale nech je silnější. Z obou stran dochuť solí, pepřem, paprikou a sušeným česnekem.",
       "Volitelně lze kuřecí na chvíli naložit do výše uvedeného koření, čerstvého česneku, bílého jogurtu a hořčice, bude vláčenější a chutnější. Dej na chvíli do lednice.",
-      "Na pánvi rozehřej olej a maso opeč na vysokém ohni z obou stran. Pak ztlum teplotu a dopékej doměkka.",
-      "Maso vyndej, na stejnou pánev dej cibuli nakrájenou na půlměsíčky a smaž dozlatova.",
-      "Housky rozkroj, naskládej maso a cibuli, přidej hořčici a zaklop druhou půlkou."
+      "Na středním ohni na pánev přidej cibulku, okořeň, přidej trochu cukru a nech zkaramelizovat.",
+      "Když už je cibulka skoro hotová, zvedni trochu teplotu, cibulku nahrň na stranu pánve a přidej naložené maso, které opeč z obou stran. Cibuli občas promíchej, ať se nepřipeče.",
+      "Hotové maso a cibuli odeber z pánve. Pánev nech rozpálenou a dej na ni obě strany housky, ať se lehce opeče."
+      "Obě strany opečené housky potři hořčicí, naskládej maso a cibuli."
     ],
-    tip: "",
+    tip: "Kuřrcí maso lze vyměnit i za vepřové, dle chuti.",
         nutrition: "Orientačně na 1 porci, jen náplň bez housky: cca 175 kcal · B 31 g · T 2 g · S 6 g.",
     image: ""
   },

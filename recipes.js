@@ -1065,4 +1065,40 @@ window.RECIPES = [
     nutrition: "Orientačně na 1 porci: cca 255 kcal · B 16 g · T 17 g · S 12 g.",
     image: ""
   },
+    {
+    id: "025",
+    title: "Domácí kuřecí cikánská",
+    category: "HLAVNÍ JÍDLO · KUŘE",
+    facts: [
+      ["Porce", "2"],
+      ["Čas", "cca 60 min"]
+    ],
+    ingredients: [
+      {
+        group: "Náplň",
+        items: [
+          "250 g syrových kuřecích prsou",
+          "1,5-2 velké cibule",
+          "1 stroužek česneku",
+          "Hořčice",
+          "Mletý černý pepř",
+          "Sušený česnek",
+          "Sladká mletá paprika",
+          "Sůl",
+          "Olej na smažení",
+          "Volitelně bílý jogurt na naložení masa"
+        ]
+      }
+    ],
+    steps: [
+      "Kuřecí prsa opláchni, osuš a nakrájej na steaky. Lehce naklepej, ale nech je silnější. Z obou stran dochuť solí, pepřem, paprikou a sušeným česnekem.",
+      "Volitelně lze kuřecí na chvíli naložit do výše uvedeného koření, čerstvého česneku, bílého jogurtu a hořčice, bude vláčenější a chutnější. Dej na chvíli do lednice.",
+      "Na pánvi rozehřej olej a maso opeč na vysokém ohni z obou stran. Pak ztlum teplotu a dopékej doměkka.",
+      "Maso vyndej, na stejnou pánev dej cibuli nakrájenou na půlměsíčky a smaž dozlatova.",
+      "Housky rozkroj, naskládej maso a cibuli, přidej hořčici a zaklop druhou půlkou."
+    ],
+    tip: "",
+        nutrition: "Orientačně na 1 porci, jen náplň bez housky: cca 175 kcal · B 31 g · T 2 g · S 6 g.",
+    image: ""
+  },
 ];

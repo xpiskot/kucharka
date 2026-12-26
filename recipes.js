@@ -987,8 +987,7 @@ window.RECIPES = [
     category: "PŘÍLOHA · SALÁT",
     facts: [
       ["Porce", "cca 2–3"],
-      ["Příprava", "15–20 min (bez vaření)"],
-      ["Rozležení", "10–15 min v lednici (volitelně)"]
+      ["Příprava", "15–20 min (bez vaření)"]
     ],
     ingredients: [
       {
@@ -1022,7 +1021,7 @@ window.RECIPES = [
       "Promíchání a podávání: Zálivku vlij k okurkám, dobře promíchej a posypej sezamem a zbytkem cibulky. Podávej hned, nebo nech 10–15 minut rozležet v lednici."
     ],
     tip: "Pokud nemáte čas, vynechejte vypocení, i tak je salát výborný. <B>Tip na přípravu: celý proces dělám v uzaviratelné misce, abych mohl salát jednoduše protřepat a spojily se tak chutě.</B>",
-    nutrition: "Orientačně celé množství: cca 340 kcal (B 7 g · T 22 g · S 33 g), tedy při 2 porcích cca 170 kcal a při 3 porcích cca 115 kcal na porci. Počítáno se středními hodnotami z rozmezí a bez rybí omáčky.",
+    nutrition: "Orientačně: cca 340 kcal (B 7 g · T 22 g · S 33 g), tedy při 2 porcích cca 170 kcal a při 3 porcích cca 115 kcal na porci.",
     image: ""
   },
     {

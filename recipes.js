@@ -412,7 +412,7 @@ window.RECIPES = [
           "lžička sesamového oleje",
           "1½ lžíce cukru/medu",
           "¼ lžičky sečuánského chilli",
-          "3 lžíce vody z vaření nudlí",
+          "4 lžíce vody z vaření nudlí",
           "Jarní cibulka",
           "Arašídy",
           "Sesamové semínka"
@@ -423,7 +423,7 @@ window.RECIPES = [
       "Nudle uvař podle návodu a odlož si 4 lžíce vody z vaření.",
       "Arašídové máslo, sójovou omáčku, ocet, prolisovaný česnek, nastrouhaný zázvor, chilli a sesamový olej, cukr/med a sečuánské chilli promíchej v míse.",
       "Přidej vodu z nudlí a zamíchej do hladké omáčky.",
-      "Uvařené nudle promíchej s pmáčkou, posyp jarní cibulkou, sesamovými semínky a arašídy a ihned podávej."
+      "Uvařené nudle promíchej s omáčkou, posyp jarní cibulkou, sesamovými semínky a arašídy a ihned podávej."
     ],
     tip: "Pro pálivější verzi pokapeme chilli olejem při podávání.",
     nutrition: "Orientačně s běžnou porcí cca 250 g nudlí: cca 870 kcal · B 19 g · T 42 g · S 100 g.",
@@ -1086,7 +1086,8 @@ window.RECIPES = [
           "Sůl",
           "Cukr nebo med",
           "Olej na smažení",
-          "Volitelně bílý jogurt na naložení masa"
+          "Volitelně bílý jogurt na naložení masa",
+          "Houska/pečivo"
         ]
       }
     ],
@@ -1098,7 +1099,7 @@ window.RECIPES = [
       "Hotové maso a cibuli odeber z pánve. Pánev nech rozpálenou a dej na ni obě strany housky, ať se lehce opeče.",
       "Obě strany opečené housky potři hořčicí, naskládej maso a cibuli."
     ],
-    tip: "Kuřrcí maso lze vyměnit i za vepřové, dle chuti.",
+    tip: "Kuřecí maso lze vyměnit i za vepřové, dle chuti.",
         nutrition: "Orientačně na 1 porci, jen náplň bez housky: cca 175 kcal · B 31 g · T 2 g · S 6 g.",
     image: ""
   },

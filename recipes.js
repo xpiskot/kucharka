@@ -1092,25 +1092,24 @@ window.RECIPES = [
 
   {
     id: "026",
-    title: "Burrata mísa s broskví a jedlým zlatem",
+    title: "Burrata mísa s broskví",
     category: "PŘEDKRM · SDÍLENÁ MÍSA",
     facts: [
       ["Porce", "4"],
-      ["Příprava", "10 min"],
+      ["Příprava", "15 min"],
       ["Grilování a pečení", "cca 15 min"],
       ["Obtížnost", "snadná"],
       ["Podávání", "jako sdílený předkrm"]
     ],
     ingredients: [
       { group: "Mísa", items: [
-        "3 kuličky burraty",
-        "1 kompotovaná broskev (2 poloviny), okapaná",
+        "3 burraty",
+        "1 kompotovaná/čerstvá broskev",
         "cca 250 g oranžových cherry rajčat",
         "hrst pistácií, nahrubo nasekaných (cca 30 g vyloupaných)",
         "cca 1 lžíce chilli oleje na zakápnutí",
-        "cca 1 lžíce pálivého medu na zakápnutí (nebo obyčejného medu)",
+        "cca 1 lžíce medu na zakápnutí",
         "čerstvé lístky bazalky",
-        "jedlé zlaté lupínky na ozdobu",
         "mořská sůl a čerstvě mletý černý pepř",
         "1 lžíce olivového oleje na grilování"
       ]},
@@ -1127,8 +1126,8 @@ window.RECIPES = [
       "Na burratu rozlož grilovanou broskev a rajčata. Posyp pistáciemi, přidej bazalku a zakápni pálivým medem.",
       "Nakonec opatrně polož kousky jedlého zlata. Podávej hned s křupavou bagetou na nabírání."
     ],
-    tip: "Bez jedlého zlata funguje mísa stejně dobře, zlato je jen silvestrovská ozdoba. Pálivý med můžeš nahradit obyčejným medem se špetkou chilli vloček. Zdroj inspirace: Instagram @foodswings.by.jose.",
-    nutrition: "Orientačně na 1 porci ze 4 včetně bagety: cca 620 kcal · B 19 g · T 39 g · S 47 g. Počítáno s burratou 3 × cca 125 g, 250 g rajčat a 30 g pistácií.",
+    tip: "Pro chuť můžete přidat česnek na bagetu před jejím zapečením.",
+    nutrition: "Orientačně na 1 porci ze 4 včetně bagety: cca 620 kcal · B 19 g · T 39 g · S 47 g.",
     image: ""
   },
 

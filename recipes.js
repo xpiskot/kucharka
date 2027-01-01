@@ -1120,11 +1120,11 @@ window.RECIPES = [
     ],
     steps: [
       "Troubu předehřej na 180 °C. Bagetu nakrájej na plátky, pokapej olivovým olejem a peč 8–10 minut, dokud není zlatavá a křupavá.",
-      "Kompotovanou broskev okapej, osuš a nakrájej na plátky. Na pánvi rozehřej olivový olej a plátky broskve opeč dozlatova. Dej je stranou.",
+      "Broskev osuš a nakrájej na plátky. Na pánvi rozehřej olivový olej a plátky broskve opeč dozlatova, po opečení nejlépe chvíli nadále dusit, klidně s trochou vody, aby broskev změkla a nevysušila se. Dej je stranou.",
       "Ve stejné pánvi opeč oranžová cherry rajčata, dokud lehce nepopraskají a nezměknou.",
-      "Kuličky burraty roztrhni a krémovou stracciatellu rozprostři po velkém servírovacím talíři. Zakápni chilli olejem, osol a opepři.",
-      "Na burratu rozlož grilovanou broskev a rajčata. Posyp pistáciemi, přidej bazalku a zakápni pálivým medem.",
-      "Nakonec opatrně polož kousky jedlého zlata. Podávej hned s křupavou bagetou na nabírání."
+      "Burraty rozprostři po velkém servírovacím talíři. Zakápni chilli olejem, osol a opepři.",
+      "Na burratu rozlož grilovanou broskev a rajčata. Posyp pistáciemi, přidej bazalku a zakápni medem.",
+      "Podávej hned s křupavou bagetou na nabírání."
     ],
     tip: "Pro chuť můžete přidat česnek na bagetu před jejím zapečením.",
     nutrition: "Orientačně na 1 porci ze 4 včetně bagety: cca 620 kcal · B 19 g · T 39 g · S 47 g.",

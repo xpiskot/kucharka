@@ -1366,6 +1366,284 @@ window.RECIPES = [
     tip: "Klíčová je úplně čistá a suchá mísa na bílky a šetrné vmíchání sněhu. Zdroj inspirace: Instagram @chef.nipo, recept byl v komentáři od Jen Millán Muñoz.",
     nutrition: "Orientačně na 1 lívanec ze 3 bez oblohy: cca 135 kcal · B 5 g · T 5 g · S 17 g.",
     image: ""
+  },
+  
+  {
+    id: "026",
+    title: "Burrata mísa s broskví",
+    category: "PŘEDKRM · SDÍLENÁ MÍSA",
+    facts: [
+      ["Porce", "4"],
+      ["Příprava", "15 min"],
+      ["Grilování a pečení", "cca 15 min"],
+      ["Obtížnost", "snadná"],
+      ["Podávání", "jako sdílený předkrm"]
+    ],
+    ingredients: [
+      { group: "Mísa", items: [
+        "3 burraty",
+        "1 kompotovaná/čerstvá broskev",
+        "cca 250 g oranžových cherry rajčat",
+        "hrst pistácií, nahrubo nasekaných (cca 30 g vyloupaných)",
+        "cca 1 lžíce chilli oleje na zakápnutí",
+        "cca 1 lžíce medu na zakápnutí",
+        "čerstvé lístky bazalky",
+        "mořská sůl a čerstvě mletý černý pepř",
+        "1 lžíce olivového oleje na grilování"
+      ]},
+      { group: "K podávání", items: [
+        "1 bageta",
+        "cca 2 lžíce olivového oleje na pokapání"
+      ]}
+    ],
+    steps: [
+      "Troubu předehřej na 180 °C. Bagetu nakrájej na plátky, pokapej olivovým olejem a peč 8–10 minut, dokud není zlatavá a křupavá.",
+      "Broskev osuš a nakrájej na plátky. Na pánvi rozehřej olivový olej a plátky broskve opeč dozlatova (nejlépe funguje dušení pod pokličkou, případně lze přidat i trochu vody po opečení, aby se nevysušily). Dej je stranou.",
+      "Ve stejné pánvi opeč oranžová cherry rajčata, dokud lehce nepopraskají a nezměknou.",
+      "Burraty rozprostři po velkém servírovacím talíři. Zakápni chilli olejem, osol a opepři.",
+      "Na burratu rozlož grilovanou broskev a rajčata. Posyp pistáciemi, přidej bazalku a zakápni pálivým medem.",
+      "Podávej hned s křupavou bagetou na nabírání."
+    ],
+    tip: "Pro chuť lze na bagetu před zapečením přidat i česnek.",
+    nutrition: "Orientačně na 1 porci ze 4 včetně bagety: cca 620 kcal · B 19 g · T 39 g · S 47 g.",
+    image: ""
+  },
+
+  {
+    id: "027",
+    title: "Mongolské hovězí s udon nudlemi",
+    category: "HLAVNÍ JÍDLO · WOK",
+    facts: [
+      ["Porce", "4"],
+      ["Příprava", "20 min"],
+      ["Marinování", "20 min"],
+      ["Vaření", "cca 15 min"],
+      ["Obtížnost", "snadná"]
+    ],
+    ingredients: [
+      { group: "Maso a marináda", items: [
+        "680 g hovězího flank steaku nebo roštěnce, nakrájeného na tenké plátky přes vlákno",
+        "1 lžíce sójové omáčky s nižším obsahem soli",
+        "1 lžíce kukuřičného škrobu",
+        "1 lžíce avokádového oleje",
+        "½ lžičky jedlé sody",
+        "½ lžičky mletého černého pepře"
+      ]},
+      { group: "Wok", items: [
+        "400 g čerstvých nebo předvařených udon nudlí",
+        "3 lžíce rostlinného oleje",
+        "6 stroužků česneku, nadrobno nasekaných",
+        "1 lžíce nadrobno nasekaného zázvoru",
+        "1 malá červená cibule, nakrájená na plátky",
+        "1 červená paprika, nakrájená na proužky",
+        "1 zelená paprika, nakrájená na proužky",
+        "5 jarních cibulek, nakrájených na větší kousky (část si nech na ozdobu)"
+      ]},
+      { group: "Omáčka", items: [
+        "6 lžic ústřicové omáčky",
+        "4 lžíce tmavé sójové omáčky",
+        "2 lžíce sójové omáčky s nižším obsahem soli",
+        "2 lžíce tmavého hnědého cukru",
+        "2 lžíce medu",
+        "240 ml hovězího vývaru s nižším obsahem soli (ideálně kostního)",
+        "4 lžičky čínského černého octa",
+        "4 lžičky kukuřičného škrobu",
+        "4 lžičky opraženého sezamového oleje",
+        "1 lžička mletého černého pepře"
+      ]},
+      { group: "Na ozdobu", items: [
+        "1 lžíce opražených sezamových semínek",
+        "chilli olej k podávání (volitelně)"
+      ]}
+    ],
+    steps: [
+      "Plátky hovězího promíchej se sójovou omáčkou, škrobem, avokádovým olejem, jedlou sodou a pepřem. Nech 20 minut marinovat.",
+      "Všechny suroviny na omáčku důkladně promíchej, aby se škrob rozpustil.",
+      "Udon nudle připrav podle návodu na obalu, sceď je a nech okapat.",
+      "Ve woku na vysokém ohni rozehřej rostlinný olej. Maso po dávkách zprudka opeč, aby se opeklo a ne dusilo, a dej ho stranou.",
+      "Do woku přidej červenou cibuli a obě papriky a restuj 2–3 minuty. Přidej česnek a zázvor a restuj ještě 30 sekund, dokud nezavoní.",
+      "Vrať maso do woku, přidej nudle a znovu promíchanou omáčku. Za stálého promíchávání vař 2–3 minuty, dokud omáčka nezhoustne a nebude lesklá.",
+      "Vmíchej většinu jarní cibulky. Posyp sezamovými semínky a zbylou jarní cibulkou a podle chuti zakápni chilli olejem."
+    ],
+    tip: "Jedlé sody nepřidávej víc, maso změkčí, ale ve větším množství může zanechat nepříjemnou chuť. Tmavá sójová omáčka dodá hlavně barvu; obyčejná ji nahradí, výsledek ale bude světlejší a slanější. Zdroj inspirace: Instagram @maeshomesweethome.",
+    nutrition: "Orientačně na 1 porci ze 4: cca 800 kcal · B 54 g · T 35 g · S 59 g. Počítáno s libovým hovězím, 400 g vařených udon nudlí a veškerým olejem.",
+    image: ""
+  },
+
+  {
+    id: "028",
+    title: "Gochujang hovězí s rýží a sázeným vejcem",
+    category: "HLAVNÍ JÍDLO · RÝŽOVÁ MISKA",
+    facts: [
+      ["Porce", "2"],
+      ["Příprava", "10 min"],
+      ["Vaření", "cca 15 min"],
+      ["Obtížnost", "snadná"]
+    ],
+    ingredients: [
+      { group: "Maso a zelenina", items: [
+        "500 g mletého hovězího masa",
+        "1 bílá cibule, nakrájená na větší kousky",
+        "3 stroužky česneku, nadrobno nasekané",
+        "cca 20 g čerstvého zázvoru (kus o velikosti palce), nastrouhaného",
+        "2 jarní cibulky, nakrájené podélně (zelené konce si nech na ozdobu)"
+      ]},
+      { group: "Omáčka", items: [
+        "2 lžíce gochujangu",
+        "2 lžíce sójové omáčky",
+        "1 lžíce rýžového vinného octa",
+        "1 lžíce sezamového oleje",
+        "špetka MSG (volitelně)"
+      ]},
+      { group: "K podávání", items: [
+        "cca 300 g vařené rýže (2 porce)",
+        "2 vejce",
+        "1 lžička oleje na sázená vejce (nebo použij výpek z masa)",
+        "1 lžíce sezamových semínek"
+      ]}
+    ],
+    steps: [
+      "Rýži uvař podle návodu na obalu, nebo ohřej už vařenou.",
+      "Mleté hovězí dej na rozpálenou pánev nebo do woku a zprudka ho opeč. Důkladně ho rozdrob a nech okraje masa zkřupavět.",
+      "Přidej bílou cibuli, jarní cibulku, česnek a zázvor a restuj 3–4 minuty, dokud zelenina nezměkne a nezavoní.",
+      "Vmíchej gochujang, sójovou omáčku, rýžový ocet a sezamový olej tak, aby se omáčka rovnoměrně rozprostřela po mase. Podle chuti přidej špetku MSG.",
+      "Na troše oleje nebo výpeku z masa usmaž 2 sázená vejce.",
+      "Maso podávej na rýži, navrch polož sázená vejce a posyp sezamovými semínky a zelenými konci jarní cibulky."
+    ],
+    tip: "MSG není nutné, jídlo funguje i bez něj. Když je maso hodně libové a lepí se k pánvi, přidej při opékání lžičku oleje. Zdroj inspirace: Instagram @olirobcooks.",
+    nutrition: "Orientačně na 1 porci ze 2: cca 990 kcal · B 60 g · T 55 g · S 58 g. Počítáno s mletým hovězím s cca 15 % tuku a 300 g vařené rýže celkem; s libovějším masem budou hodnoty nižší.",
+    image: ""
+  },
+
+  {
+    id: "029",
+    title: "Gochujang-medové kuře s naklepaným okurkovým salátem",
+    category: "HLAVNÍ JÍDLO · Z TROUBY",
+    facts: [
+      ["Porce", "4"],
+      ["Příprava", "20 min"],
+      ["Pečení", "15–20 min + cca 1 min gril"],
+      ["Obtížnost", "snadná"],
+      ["Trouba", "200 °C"]
+    ],
+    ingredients: [
+      { group: "Kuře", items: [
+        "4–5 vykostěných kuřecích stehen, ideálně bez kůže (cca 650 g)",
+        "2 lžíce gochujangu",
+        "1 lžíce medu",
+        "1 lžíce majonézy Kewpie",
+        "1 lžíce nastrouhaného česneku",
+        "1 lžíce nastrouhaného zázvoru",
+        "1 lžíce sójové omáčky",
+        "1 lžička sezamového oleje",
+        "1 lžička rýžového octa",
+        "1 kuřecí bujón v kostce, rozdrolený",
+        "2 cibule, nahrubo nakrájené",
+        "volitelně 1 lžička kukuřičného škrobu + 1 lžíce vody na zahuštění omáčky"
+      ]},
+      { group: "Naklepaný okurkový salát", items: [
+        "2 střední okurky",
+        "½ lžičky soli na vypocení okurek",
+        "2 stroužky česneku, velmi nadrobno nasekané",
+        "1–2 červené thajské chilli papričky, nadrobno nakrájené",
+        "1 lžíce chilli oleje",
+        "1 lžíce octa, ideálně rýžového",
+        "1 lžička cukru",
+        "1 lžička světlé sójové omáčky",
+        "1 lžíce opražených sezamových semínek"
+      ]},
+      { group: "K podávání", items: [
+        "cca 600 g vařené rýže (4 porce)"
+      ]}
+    ],
+    steps: [
+      "Troubu předehřej na 200 °C. Gochujang, med, majonézu, česnek, zázvor, sójovou omáčku, sezamový olej, rýžový ocet a rozdrolený bujón promíchej na marinádu a kuřecí stehna v ní důkladně obal.",
+      "Cibuli rozprostři na plech nebo do zapékací mísy a navrch polož marinovaná stehna i se zbytkem marinády.",
+      "Peč 15–20 minut, dokud není kuře uvnitř propečené a okraje nezačnou karamelizovat. Nakonec ho dej cca na 1 minutu pod horní gril, aby lehce zčernalo – hlídej ho, marináda s medem se rychle pálí.",
+      "Mezitím okurky naklepej válečkem nebo plochou stranou nože, aby popraskaly, a nakrájej je na větší kousky. Osol je a nech 10–15 minut vypotit, pak slij uvolněnou vodu a okurky osuš.",
+      "Okurky promíchej s česnekem, chilli, chilli olejem, octem, cukrem, světlou sójovou omáčkou a sezamovými semínky. Salát dej do podávání vychladit.",
+      "Kuře vyndej z plechu a nech ho krátce odpočinout. Šťávu s cibulí z plechu přelij do pánve a na sporáku ji zredukuj na hustou, lesklou omáčku. Chceš-li ji ještě hustší, vmíchej škrob rozmíchaný ve vodě a krátce provař.",
+      "Kuře přelij omáčkou s cibulí a podávej s rýží a studeným okurkovým salátem."
+    ],
+    tip: "Majonézu Kewpie můžeš nahradit obyčejnou majonézou se špetkou cukru. Další sůl ke kuřeti nepřidávej, bujón a sójová omáčka ho osolí dost. Zdroj inspirace: Instagram @priapawar_.",
+    nutrition: "Orientačně na 1 porci ze 4 bez rýže: cca 440 kcal · B 35 g · T 22 g · S 22 g. S rýží cca 635 kcal · B 39 g · T 22 g · S 64 g. Počítáno s kuřecími stehny bez kůže, cca 650 g celkem.",
+    image: ""
+  },
+
+  {
+    id: "030",
+    title: "Burrata ciabatta s broskví a prosciuttem",
+    category: "PŘEDKRM · CIABATTA",
+    facts: [
+      ["Porce", "4"],
+      ["Příprava", "10 min"],
+      ["Pečení", "4 min"],
+      ["Obtížnost", "snadná"],
+      ["Trouba", "200 °C"],
+      ["Podávání", "jako sdílený předkrm"]
+    ],
+    ingredients: [
+      { group: "Ciabatta", items: [
+        "1 ciabatta (cca 300 g)",
+        "cca 2 lžíce olivového oleje na potření"
+      ]},
+      { group: "Obloha", items: [
+        "4 kuličky burraty",
+        "1 zralá, ale pevná broskev, nakrájená na plátky",
+        "cca 4 lžíce pesta",
+        "4 plátky prosciutta, přepůlené",
+        "cca 2 lžíce balsamikové glazury na zakápnutí"
+      ]}
+    ],
+    steps: [
+      "Troubu předehřej na 200 °C. Ciabattu rozkroj podélně napůl, vnitřní strany vydatně potři olivovým olejem a peč 4 minuty, dokud není lehce křupavá.",
+      "Plátky broskve opeč na grilu nebo grilovací pánvi několik minut, dokud lehce nezezlátají a nemají grilovací stopy. Nech je vychladnout.",
+      "Kuličky burraty roztrhni a krémovou stracciatellu vydatně rozprostři po obou polovinách opečené ciabatty.",
+      "Navrch dej lžičky pesta, grilované plátky broskve a přepůlené plátky prosciutta.",
+      "Zakápni balsamikovou glazurou, nakrájej na menší kousky a podávej hned."
+    ],
+    tip: "Obkládej až těsně před podáváním, aby ciabatta zůstala křupavá a burrata ji nerozmočila. Zdroj inspirace: Instagram @foodswings.by.jose.",
+    nutrition: "Orientačně na 1 porci ze 4: cca 725 kcal · B 27 g · T 45 g · S 51 g. Počítáno s ciabattou cca 300 g, burratou 4 × cca 125 g a odhadnutým množstvím oleje, pesta a glazury.",
+    image: ""
+  },
+
+  {
+    id: "031",
+    title: "Japonské soufflé lívance",
+    category: "SNÍDANĚ · LÍVANCE",
+    facts: [
+      ["Porce", "3 lívance"],
+      ["Příprava", "15 min"],
+      ["Vaření", "cca 10–12 min"],
+      ["Obtížnost", "střední"]
+    ],
+    ingredients: [
+      { group: "Těsto", items: [
+        "2 velká vejce, bílky a žloutky zvlášť",
+        "2 lžíce mléka",
+        "½ lžičky vanilkového extraktu",
+        "30 g hladké mouky",
+        "½ lžičky prášku do pečiva",
+        "2 lžíce cukru"
+      ]},
+      { group: "Na pánev", items: [
+        "1 lžička oleje nebo másla na vymazání pánve",
+        "1–2 lžičky vody na napaření"
+      ]}
+    ],
+    steps: [
+      "Žloutky promíchej s mlékem a vanilkovým extraktem. Přesej k nim mouku s práškem do pečiva a metličkou rozmíchej dohladka.",
+      "Bílky v čisté, suché míse vyšlehej do pěny. Za stálého šlehání postupně přisypávej cukr a šlehej, dokud nevznikne pevný sníh.",
+      "Sníh opatrně vmíchej do žloutkového těsta ve 3 dávkách. Míchej jen tak dlouho, aby se spojil – těsto nepřemíchej, jinak lívance nebudou nadýchané.",
+      "Nepřilnavou pánev lehce vymaž olejem nebo máslem a rozehřej ji na velmi mírném ohni.",
+      "Těsto lžící navrstvi na pánev do 3 vysokých, silných kopečků. Do volných míst pánve přidej 1–2 lžičky vody a pánev přiklop pokličkou.",
+      "Lívance vař pod pokličkou 5–7 minut. Pak je opatrně obrať, znovu přiklop a vař další 4–5 minut, dokud nejsou uvnitř propečené.",
+      "Podávej hned, dokud jsou vysoké a nadýchané."
+    ],
+    tip: "Klíčová je úplně čistá a suchá mísa na bílky a šetrné vmíchání sněhu. Zdroj inspirace: Instagram @chef.nipo, recept byl v komentáři od Jen Millán Muñoz.",
+    nutrition: "Orientačně na 1 lívanec ze 3 bez oblohy: cca 135 kcal · B 5 g · T 5 g · S 17 g.",
+    image: ""
   }
+
 
 ];

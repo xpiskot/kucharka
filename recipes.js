@@ -1,5 +1,5 @@
 /*
- * PIŠKOTŮV PRŮVODCE VAŘENÍM – data receptů (opravená verze, 28. 12. 2026; recepty 026–031 přidány 31. 12. 2026)
+ * PIŠKOTŮV PRŮVODCE VAŘENÍM – data receptů (opravená verze, 1. 1. 2027; recept 032 přibyl 1. 1. 2027)
  * ------------------------------------------------------------
  * Nový recept přidáš zkopírováním jednoho bloku { ... } níže,
  * vložením za poslední recept (nezapomeň na čárku) a vyplněním.
@@ -1126,7 +1126,7 @@ window.RECIPES = [
       "Na burratu rozlož grilovanou broskev a rajčata. Posyp pistáciemi, přidej bazalku a zakápni medem.",
       "Podávej hned s křupavou bagetou na nabírání."
     ],
-    tip: "Pro chuť můžete přidat česnek na bagetu před jejím zapečením.",
+    tip: "Pro chuť můžeš přidat česnek na bagetu před jejím zapečením.",
     nutrition: "Orientačně na 1 porci ze 4 včetně bagety: cca 620 kcal · B 19 g · T 39 g · S 47 g.",
     image: ""
   },
@@ -1258,12 +1258,12 @@ window.RECIPES = [
         "1 lžíce sójové omáčky",
         "1 lžička sezamového oleje",
         "1 lžička rýžového octa",
-        "Pepř, sůl a sušený česnek",
+        "pepř, sůl a sušený česnek",
         "2 cibule, nahrubo nakrájené",
         "volitelně 1 lžička kukuřičného škrobu + 1 lžíce vody na zahuštění omáčky"
       ]},
       { group: "Okurkový salát Oi Muchim", items: [
-        "viz. recept číslo 23"
+        "viz recept číslo 23"
       ]},
       { group: "K podávání", items: [
         "cca 500 g vařené rýže (4 porce)"
@@ -1272,13 +1272,13 @@ window.RECIPES = [
     steps: [
       "Troubu předehřej na 200 °C. Gochujang, med, majonézu, česnek, zázvor, sójovou omáčku, sezamový olej, rýžový ocet a koření promíchej na marinádu a kuřecí stehna v ní důkladně obal.",
       "Cibuli rozprostři na plech nebo do zapékací mísy a navrch polož marinovaná stehna i se zbytkem marinády.",
-      "Peč 20 minut, dokud není kuře uvnitř propečené a okraje nezačnou karamelizovat. Nakonec ho dej cca na pář minut pod horní gril, aby lehce ztmavlo – hlídej ho, marináda s medem se rychle pálí.",
-      "Mezitím si připrav okurkový salát - viz. recept 23. Salát dej do podávání vychladit.",
+      "Peč 20 minut, dokud není kuře uvnitř propečené a okraje nezačnou karamelizovat. Nakonec ho dej cca na pár minut pod horní gril, aby lehce ztmavlo – hlídej ho, marináda s medem se rychle pálí.",
+      "Mezitím si připrav okurkový salát - viz recept 23. Salát dej do podávání vychladit.",
       "Kuře vyndej z plechu a nech ho krátce odpočinout. Šťávu s cibulí z plechu přelij do pánve a na sporáku ji zredukuj na hustou, lesklou omáčku. Chceš-li ji ještě hustší, vmíchej škrob rozmíchaný ve vodě a krátce provař.",
       "Kuře přelij omáčkou s cibulí a podávej s rýží a studeným okurkovým salátem."
     ],
     tip: "",
-    nutrition: "Orientačně na 1 porci ze 4 bez rýže: cca 440 kcal · B 35 g · T 22 g · S 22 g. S rýží cca 635 kcal · B 39 g · T 22 g · S 64 g.",
+    nutrition: "Orientačně na 1 porci ze 4 bez rýže: cca 400 kcal · B 34 g · T 19 g · S 19 g. S rýží cca 560 kcal · B 38 g · T 19 g · S 54 g.",
     image: ""
   },
 

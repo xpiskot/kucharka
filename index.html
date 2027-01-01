@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piškotův průvodce vařením</title>
+<meta name="description" content="Piškotův průvodce vařením – osobní sbírka receptů s přepočtem porcí, odškrtáváním ingrediencí a kroků, časovači a režimem vaření.">
+<meta property="og:title" content="Piškotův průvodce vařením">
+<meta property="og:description" content="Osobní sbírka receptů: přepočet porcí, odškrtávání, časovače přímo v postupu a režim vaření.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://xpiskot.github.io/kucharka/">
+<meta property="og:image" content="https://xpiskot.github.io/kucharka/img/001.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --blue: #0b3a9c;
+    --ink: #1f1f1f;
+    --text: #444444;
+    --muted: #666666;
+    --faint: #a3a3a3;
+    --line: #e3e3df;
+    --paper: #ffffff;
+    --bg: #f4f4f2;
+    --field: #ffffff;
+    --switch: #e5e5ea;
+    --switch-border: #d4d4d9;
+    --knob: #ffffff;
+    --mark: #ffec9e;
+    --star: #c9820a;
+    --heart: #d92d20;
+    --chip: #f7f7f5;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --blue: #8fb0ff;
+    --ink: #ececec;
+    --text: #c6c6cb;
+    --muted: #a9a9b1;
+    --faint: #71717a;
+    --line: #2e2e34;
+    --paper: #1b1b1f;
+    --bg: #111114;
+    --field: #1b1b1f;
+    --switch: #26262b;
+    --switch-border: #5a5a63;
+    --knob: #d9d9de;
+    --mark: rgba(255, 213, 74, .32);
+    --star: #f0b23e;
+    --heart: #ff6b5e;
+    --chip: #232328;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  body.has-timer { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
+
+  /* ---------- horní lišta ---------- */
+  .top {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 22px 24px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+  .brand {
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 8px 0;
+  }
+  .brand b { color: var(--blue); }
+  .actions { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    font-size: 13px;
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; cursor: pointer; min-height: 36px;
+  }
+  .btn:hover { color: var(--blue); border-color: var(--blue); }
+  .search-wrap { position: relative; display: inline-flex; align-items: center; }
+  .search {
+    font: inherit; font-size: 13px;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 32px 6px 14px; width: 210px; min-height: 36px;
+    background: var(--field); color: var(--ink);
+  }
+  .search:focus { outline: none; border-color: var(--blue); }
+  .search::-webkit-search-cancel-button { display: none; }
+  .search-clear {
+    position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--muted); cursor: pointer;
+    font-size: 16px; line-height: 1; padding: 0;
+  }
+  .search-clear:hover { color: var(--blue); }
+  .search-clear[hidden] { display: none; }
+
+  /* přepínač „obrazovka zapnutá“ (iOS styl) */
+  .wake { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; min-height: 36px; }
+  .wake .wl { font-size: 13px; color: var(--muted); }
+  .wake input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+  .wake .sw {
+    position: relative; flex: none; width: 51px; height: 31px; border-radius: 999px;
+    background: var(--switch); border: 1px solid var(--switch-border);
+    transition: background .25s ease;
+  }
+  .wake .sw::after {
+    content: ""; position: absolute; top: 1px; left: 1px; width: 27px; height: 27px; border-radius: 50%;
+    background: var(--knob); box-shadow: 0 3px 8px rgba(0,0,0,.15), 0 1px 1px rgba(0,0,0,.16), 0 3px 1px rgba(0,0,0,.1);
+    transition: transform .25s ease;
+  }
+  .wake input:checked + .sw { background: #34c759; border-color: #34c759; }
+  .wake input:checked + .sw::after { transform: translateX(20px); background: #fff; }
+  .wake input:focus-visible + .sw { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .wake.off { opacity: .45; cursor: not-allowed; }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
+
+  /* ---------- „stránka“ ---------- */
+  .sheet {
+    position: relative;
+    background: var(--paper);
+    box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 40px rgba(0,0,0,.06);
+    padding: 56px 56px 64px;
+  }
+
+  /* ---------- seznam ---------- */
+  .home-title {
+    font-size: 44px; line-height: 1.05; font-weight: 700;
+    color: var(--blue); margin: 0 0 6px; letter-spacing: -.01em;
+  }
+  .home-sub { color: var(--muted); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 24px; }
+
+  .toolbar { margin: 0 0 26px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; min-height: 36px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--chip); color: var(--text);
+    padding: 6px 14px; cursor: pointer;
+  }
+  .chip .cnt { color: var(--muted); font-size: 12px; margin-left: 5px; }
+  .chip:hover { border-color: var(--blue); color: var(--blue); }
+  .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+  .chip[aria-pressed="true"] .cnt { color: var(--paper); opacity: .75; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center;
+    margin-top: 14px;
+  }
+  .controls .lbl { font-size: 13px; color: var(--muted); }
+  .sort {
+    font: inherit; font-size: 13px; min-height: 36px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--field); color: var(--ink); padding: 6px 12px; cursor: pointer;
+  }
+  .random {
+    font-size: 13px; font-weight: 600; min-height: 36px;
+    border: 1px solid var(--blue); border-radius: 999px;
+    background: var(--blue); color: var(--paper);
+    padding: 6px 16px; cursor: pointer; margin-left: auto;
+  }
+  .random:hover { opacity: .88; }
+
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list li { border-bottom: 1px solid var(--line); }
+  .list a {
+    display: grid; grid-template-columns: 32px 64px 1fr auto; gap: 16px;
+    align-items: center; padding: 14px 4px; min-height: 92px;
+  }
+  .list a:hover .t { color: var(--blue); }
+  .list .n { color: var(--faint); font-size: 13px; letter-spacing: .1em; white-space: nowrap; }
+  .list .th {
+    position: relative; width: 64px; height: 64px; aspect-ratio: 1;
+    background: var(--bg); overflow: hidden; display: block;
+  }
+  .list .th .init {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 700; color: var(--faint);
+  }
+  .list .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .list .t { font-size: 20px; font-weight: 700; color: var(--ink); transition: color .15s; }
+  .list .star { color: var(--star); font-size: 16px; margin-left: 7px; vertical-align: 2px; }
+  .list .c { font-size: 12px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; display: block; margin-top: 2px; font-weight: 400; }
+  .list .m { font-size: 13px; color: var(--muted); text-align: right; max-width: 250px; }
+  .empty { color: var(--muted); padding: 34px 4px; text-align: center; }
+  .empty p { margin: 0 0 16px; }
+
+  /* ---------- detail receptu ---------- */
+  .recipe { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; }
+  .recipe::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 42%;
+    width: 60px; transform: translateX(-50%);
+    background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,.035) 50%, rgba(0,0,0,0));
+    pointer-events: none;
+  }
+  .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .kicker a { padding: 6px 0; }
+  .kicker a:hover { color: var(--blue); text-decoration: underline; }
+  h1 {
+    margin: 0 0 24px; font-size: 44px; line-height: 1.04; font-weight: 700;
+    color: var(--blue); letter-spacing: -.01em; overflow-wrap: break-word; hyphens: auto;
+  }
+  .photo-wrap { aspect-ratio: 4 / 3; background: var(--bg); margin: 0 0 22px; overflow: hidden; }
+  .photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .facts { margin: 0 0 26px; padding: 0; list-style: none; font-size: 13px; color: var(--text); }
+  .facts li { margin: 0 0 8px; }
+  .facts b { color: var(--ink); font-weight: 700; }
+
+  .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 26px; }
+  .fav-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--line); background: transparent;
+    color: var(--muted); font-size: 21px; line-height: 1; cursor: pointer; padding: 0;
+  }
+  .fav-btn:hover { border-color: var(--heart); color: var(--heart); }
+  .fav-btn[aria-pressed="true"] { color: var(--heart); border-color: var(--heart); }
+  .cook-btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+
+  h2 { font-size: 20px; line-height: 1.2; font-weight: 700; color: var(--blue); margin: 0 0 14px; }
+  section + section { margin-top: 34px; }
+  .group {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); margin: 18px 0 8px; font-weight: 600;
+  }
+  .group:first-of-type { margin-top: 0; }
+
+  /* přepočet porcí */
+  .scaler {
+    display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center;
+    margin: 0 0 16px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--chip);
+  }
+  .scaler .s-lbl { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .scaler .s-val { font-size: 16px; font-weight: 700; color: var(--ink); min-width: 96px; text-align: center; }
+  .step-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--paper);
+    color: var(--blue); font-size: 20px; line-height: 1; cursor: pointer; padding: 0;
+  }
+  .step-btn:hover { border-color: var(--blue); }
+  .step-btn:disabled { opacity: .35; cursor: default; }
+  .mult-btn {
+    min-height: 40px; min-width: 52px; padding: 6px 14px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--paper); color: var(--text); cursor: pointer; font-size: 14px;
+  }
+  .mult-btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--paper); font-weight: 700; }
+  .scaler .s-note { flex-basis: 100%; font-size: 12.5px; color: var(--muted); margin: 0; }
+  .scaler .s-reset { margin-left: auto; }
+
+  ul.ing { list-style: none; margin: 0; padding: 0; }
+  ul.ing li { margin: 0; }
+  ul.ing label {
+    display: flex; gap: 11px; align-items: flex-start;
+    padding: 7px 4px; font-size: 14px; cursor: pointer; border-radius: 6px;
+    min-height: 36px;
+  }
+  ul.ing label:hover { background: var(--chip); }
+  ul.ing input[type="checkbox"] {
+    flex: none; width: 19px; height: 19px; margin: 1px 0 0;
+    accent-color: var(--blue); cursor: pointer;
+  }
+  ul.ing .amt { color: var(--ink); font-weight: 700; }
+  ul.ing li.done .ing-text { text-decoration: line-through; color: var(--muted); }
+  ul.ing li.done .amt { color: var(--muted); }
+
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps li {
+    counter-increment: s; position: relative;
+    padding: 9px 30px 9px 30px; font-size: 14px;
+    cursor: pointer; border-radius: 6px; min-height: 40px;
+  }
+  ol.steps li:hover { background: var(--chip); }
+  ol.steps li::before {
+    content: counter(s) "."; position: absolute; left: 4px; top: 9px;
+    color: var(--faint); font-size: 13px;
+  }
+  ol.steps li .check {
+    position: absolute; right: 6px; top: 8px;
+    color: #1e9e4a; font-weight: 700; font-size: 16px; visibility: hidden;
+  }
+  ol.steps li.done .step-text { text-decoration: line-through; color: var(--muted); }
+  ol.steps li.done .check { visibility: visible; }
+  .steps-hint { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .reset-done { margin-top: 14px; }
+
+  .timer-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: .94em; font-weight: 600; color: var(--blue);
+    background: var(--chip); border: 1px solid var(--line); border-radius: 999px;
+    padding: 2px 10px; margin: 0 1px; cursor: pointer; min-height: 30px;
+    vertical-align: baseline; white-space: nowrap;
+  }
+  .timer-btn:hover { border-color: var(--blue); }
+  li.done .timer-btn { color: var(--muted); }
+
+  .tip { font-size: 14px; margin: 0; }
+  .nutri { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .nutri-wrap { margin-top: 22px; }
+  h3 {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; margin: 0 0 6px;
+  }
+
+  /* režim vaření – větší písmo */
+  .recipe.cooking ul.ing label { font-size: 17.5px; line-height: 1.6; padding: 10px 6px; }
+  .recipe.cooking ol.steps li { font-size: 17.5px; line-height: 1.65; padding-top: 12px; padding-bottom: 12px; }
+  .recipe.cooking ol.steps li::before { top: 13px; font-size: 15px; }
+  .recipe.cooking .tip { font-size: 16.5px; }
+  .recipe.cooking .facts { font-size: 15px; }
+
+  /* ---------- navigace pod receptem ---------- */
+  .pager {
+    display: flex; justify-content: space-between; gap: 16px;
+    margin-top: 22px; font-size: 13px; color: var(--muted);
+  }
+  .pager a { padding: 8px 0; }
+  .pager a:hover { color: var(--blue); }
+  .pager .mid { flex: 1; text-align: center; }
+
+  footer { text-align: center; color: var(--faint); font-size: 12px; padding: 0 0 34px; letter-spacing: .08em; }
+
+  .notfound { text-align: center; padding: 40px 0 20px; }
+  .notfound h1 { margin-bottom: 12px; }
+  .notfound p { color: var(--muted); margin: 0 0 24px; }
+
+  /* ---------- lišta časovače ---------- */
+  #timerBar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--paper); color: var(--ink);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 24px rgba(0,0,0,.10);
+    padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  #timerBar[hidden] { display: none; }
+  .timer-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
+  }
+  .timer-label { font-size: 13px; color: var(--muted); flex: 1 1 180px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .timer-time { font-size: 30px; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; line-height: 1; }
+  #timerBar.done .timer-time { color: #1e9e4a; }
+  .timer-progress { flex-basis: 100%; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; order: 5; }
+  .timer-progress i { display: block; height: 100%; background: var(--blue); width: 100%; transition: width .3s linear; }
+  #timerBar.done .timer-progress i { background: #1e9e4a; }
+
+  /* ---------- mobil ---------- */
+  @media (max-width: 820px) {
+    .top { padding: 16px 16px 10px; }
+    main { padding: 0 12px 48px; }
+    .sheet { padding: 32px 20px 40px; }
+    .recipe { grid-template-columns: 1fr; gap: 30px; }
+    .recipe::before { display: none; }
+    h1, .home-title { font-size: 34px; }
+    .search { width: 150px; }
+    .actions { gap: 8px 10px; }
+    .list a { grid-template-columns: 32px 56px 1fr; gap: 12px; min-height: 84px; }
+    .list .n { letter-spacing: .04em; }
+    .list .th { width: 56px; height: 56px; }
+    .list .t { font-size: 18px; }
+    .list .m { grid-column: 3; text-align: left; max-width: none; }
+    .random { margin-left: 0; }
+    .pager { flex-wrap: wrap; }
+    .timer-time { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  /* ---------- tisk ---------- */
+  @media print {
+    :root[data-theme="dark"] { --blue: #0b3a9c; --ink: #1f1f1f; --text: #444; --muted: #666; --faint: #a3a3a3; --line: #e3e3df; --paper: #fff; --chip: #fff; color-scheme: light; }
+    body { background: #fff; padding-bottom: 0; }
+    .top, .pager, footer, .toolbar, #timerBar,
+    .detail-actions, .scaler, .steps-hint, .reset-done { display: none !important; }
+    main { padding: 0; max-width: none; }
+    .sheet { box-shadow: none; padding: 0; }
+    .recipe::before { display: none; }
+    .recipe.cooking ul.ing label, .recipe.cooking ol.steps li { font-size: 14px; }
+    ul.ing input[type="checkbox"] { display: none; }
+    ul.ing label { padding: 3px 4px; min-height: 0; }
+    ul.ing li.done .ing-text, ol.steps li.done .step-text { text-decoration: none; color: inherit; }
+    ul.ing li.done .amt { color: var(--ink); }
+    ol.steps li .check { display: none; }
+    .timer-btn { border: 0; background: transparent; padding: 0; min-height: 0; color: inherit; font-weight: 400; }
+    .timer-btn .ticon { display: none; }
+    mark { background: transparent; }
+    .photo-wrap { aspect-ratio: auto; }
+    .photo { height: auto; }
+  }
+</style>
+<script>
+  /* motiv se nastaví ještě před vykreslením, aby stránka neprobliknula */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#/" id="brand"><b>Piškotův</b> průvodce vařením</a>
+  <div class="actions">
+    <label class="wake" id="wakeLabel" title="Obrazovka při vaření nezhasne">
+      <span class="wl" id="wakeText">Obrazovka zapnutá</span>
+      <input id="wake" type="checkbox" role="switch" aria-label="Nechat obrazovku při vaření zapnutou">
+      <span class="sw" aria-hidden="true"></span>
+    </label>
+    <span class="search-wrap">
+      <input id="q" class="search" type="search" placeholder="Hledat…" aria-label="Hledat recept" autocomplete="off">
+      <button id="qClear" class="search-clear" type="button" aria-label="Vymazat hledání" hidden>×</button>
+    </span>
+    <button id="theme" class="btn" type="button"></button>
+    <button id="print" class="btn" type="button">Tisk</button>
+  </div>
+</header>
+
+<main id="app"></main>
+<footer>PIŠKOTŮV PRŮVODCE VAŘENÍM</footer>
+
+<div id="timerBar" hidden role="timer" aria-label="Časovač">
+  <div class="timer-inner">
+    <span class="timer-label" id="timerLabel"></span>
+    <span class="timer-time" id="timerTime">0:00</span>
+    <button class="btn" id="timerPause" type="button">Pauza</button>
+    <button class="btn" id="timerPlus" type="button">+1 min</button>
+    <button class="btn" id="timerCancel" type="button">Zrušit</button>
+    <span class="timer-progress"><i id="timerProgress"></i></span>
+  </div>
+</div>
+
+<!-- Data receptů: primární zdroj je externí soubor recipes.js vedle tohoto souboru. -->
+<script src="recipes.js"></script>
+<script>
+/* Záloha pro případ, že recipes.js chybí nebo se nenačte (např. náhled
+   samotného index.html). Když recipes.js existuje, použije se vždy on
+   a tahle záloha se ignoruje. */
+if (!window.RECIPES || !window.RECIPES.length) {
+  window.RECIPES = [{"id":"001","title":"Čokoládový tart s malinami","category":"DEZERT · NEPEČENÝ","facts":[["Porce","12 dílků"],["Příprava","25 min"],["Tuhnutí","cca 2 h"],["Obtížnost","snadná"],["Forma","Ø 23 cm"]],"ingredients":[{"group":"Korpus","items":["220 g čokoládových sušenek Oreo (včetně náplně)","55 g rozpuštěného másla"]},{"group":"Náplň","items":["400 g polotučného tvarohu","400 g cream cheese Philadelphia","340 g hořké čokolády (55–65 % kakaa)","50 g krystalového cukru","1–2 g soli"]},{"group":"Ozdobení","items":["250–300 g čerstvých malin"]}],"steps":["Sušenky rozmixuj najemno a smíchej s rozpuštěným máslem.","Směs natlač na dno a okraje formy (Ø 23 cm). Korpus dej na 15 minut do mrazáku, aby ztuhl.","Tvaroh a Philadelphii rozmíchej dohladka.","Čokoládu rozpusť ve vodní lázni a nech krátce zchladnout, aby nebyla horká.","Čokoládu vmíchej do tvarohové směsi. Přidej cukr a sůl.","Náplň nalij do korpusu, uhlaď, ozdob malinami a nech v lednici tuhnout cca 2 hodiny, ideálně déle."],"tip":"Vyzkoušená úprava: kokosové mléko nahrazeno 400 g tvarohu + 400 g Philadelphie. Cukr snížen na polovinu.","nutrition":"Orientačně na 1 dílek (z 12): cca 420 kcal · B 9 g · T 27 g · S 35 g. Počítáno s polotučným tvarohem.","image":""},{"id":"002","title":"Extra vláčný banánový chléb","category":"SLADKÉ PEČENÍ","facts":[["Porce","9 plátků"],["Příprava","20 min"],["Pečení","cca 50 min"],["Obtížnost","snadná"],["Forma","23 × 13 cm"]],"ingredients":[{"group":"Těsto","items":["225 g hladké mouky","1 lžička prášku do pečiva","1 lžička jedlé sody","cca 300 g rozmačkaných zralých banánů (asi 3 banány)","65 ml mléka","65 g bílého jogurtu","115 g změklého nesoleného másla","105 g cukru krystal","1 vejce","špetka soli","trocha másla nebo pečicí papír na formu"]}],"steps":["Troubu předehřej na 180 °C. Formu vymaž trochou másla nebo vylož pečicím papírem.","Smíchej mouku, prášek do pečiva, jedlou sodu a sůl.","V jiné míse nejdřív rozmačkej banány a poté přidej změklé máslo, cukr, mléko, vejce a jogurt. Vše dobře promíchej.","Střídavě zapracuj suchou a banánovou směs, jen dokud se nespojí – nepřemíchej.","Těsto přendej do formy a peč cca 50 minut. Špejle má vyjít bez syrového těsta, ale banana bread musí zůstat vlhký.","Nech 10 minut vychladnout ve formě, pak vyklop na mřížku a po vychladnutí nakrájej."],"tip":"Po vložení těsta do formy ho můžeš posypat skořicovým cukrem pro sladkou krustu.","nutrition":"Orientačně na 1 plátek (z 9): cca 275 kcal · B 4 g · T 12 g · S 39 g.","image":""},{"id":"003","title":"Harvest Bowl","category":"HLAVNÍ JÍDLO · BOWL","facts":[["Porce","2"],["Příprava","15 min"],["Vaření a pečení","cca 30 min"],["Obtížnost","snadná"],["Varianta","klasická rýže nebo sticky rice"]],"ingredients":[{"group":"Základ","items":["250 g kuřecích prsou","250 g batátů","80 g rýže (suchá)","1 menší jablko (cca 100 g)","100 g kozího sýra","20 g mandlí","½ avokáda (cca 75 g)","50 g salátu nebo rukoly"]},{"group":"Kořenění","items":["1 lžíce olivového oleje","1 lžička sladké papriky","½ lžičky sušeného česneku","sůl a pepř"]},{"group":"Zálivky","items":["1 lžíce olivového oleje + 1 lžíce balsamikového octa (promíchat)","2 lžíce wasabi mayo nebo sriracha mayo"]}],"steps":["Rýži uvař podle návodu.","Batáty nakrájej na kostky, promíchej s polovinou oleje, paprikou, sušeným česnekem, solí a pepřem a upeč při 200 °C cca 25–30 minut, v polovině promíchej.","Kuřecí maso osol, opepři a okořeň zbytkem papriky a česneku. Opeč na zbytku oleje cca 6–7 minut z každé strany (nebo upeč s batáty 20–25 minut), dokud není uvnitř propečené. Nech 5 minut odpočinout a nakrájej.","Mandle nasucho opraž. Jablko nakrájej, avokádo nakrájej na plátky.","Do misek rozděl salát, rýži, kuře a batáty. Přidej jablko, avokádo, kozí sýr a mandle.","Zakápni balsamikovou zálivkou. Podávej s wasabi nebo sriracha majonézou."],"tip":"Zvol wasabi nebo sriracha variantu majonézy podle toho, jakou máš radši.","nutrition":"Orientačně na 1 porci, bez majonézy: cca 785 kcal · B 47 g · T 36 g · S 70 g. S majonézou připočti cca 90 kcal na porci.","image":""},{"id":"004","title":"Tortilla s avokádem, vejcem a sýrem","category":"RYCHLÉ JÍDLO","facts":[["Porce","2 (2 velké wrapy)"],["Příprava","15 min"],["Vaření","10 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"Náplň","items":["2 velké pšeničné tortilly","1½–2 zralá avokáda","3 vejce","100 g strouhaného sýra (např. cheddar)","1 malá mrkev","šťáva z ½ citronu, sůl a pepř"]},{"group":"Dip","items":["80 g bílého jogurtu","30 g majonézy","1 lžička srirachy (dle chuti)","špetka soli"]}],"steps":["Vejce uvař natvrdo (9–10 minut), zchlaď, oloupej a nahrubo nasekej.","Dip smíchej z jogurtu, majonézy, srirachy a soli.","Vejce smíchej se sýrem a najemno nastrouhanou mrkví. Přidej dip, osol a opepři.","Avokádo rozmačkej s citronovou šťávou, solí a pepřem.","Tortilly potři avokádovou směsí a navrch rozděl vaječno-sýrovou směs.","Pevně zaroluj, případně překroj. Podávej ihned nebo krátce opeč nasucho, cca 1–2 minuty z každé strany."],"tip":"Vylepšení: přidej cibulové chutney a/nebo houby opečené dozlatova na pánvi.","nutrition":"Orientačně na 1 wrap: cca 850 kcal · B 29 g · T 60 g · S 48 g. Záleží na množství avokáda a velikosti tortilly.","image":""},{"id":"005","title":"Tvarohový trhanec s lesním ovocem","category":"SLADKÉ JÍDLO · NA PÁNVI","facts":[["Porce","3"],["Příprava","15 min"],["Pečení","cca 30 min"],["Obtížnost","střední"],["Pánev","cca Ø 28 cm, vhodná do trouby"]],"ingredients":[{"group":"","items":["8 vajec","125 g bílého jogurtu","500 g polotučného tvarohu","2 lžíce rumu (volitelně, dle chuti)","1 balíček vanilkového cukru","180 g hladké mouky","200 g lesního ovoce","1–2 lžíce másla","3 lžíce moučkového cukru"]}],"steps":["Odděl žloutky od bílků. Žloutky promíchej s jogurtem, tvarohem, rumem a vanilkovým cukrem.","Vmíchej mouku. Z bílků vyšlehej pevný sníh a opatrně ho zapracuj do tvarohového těsta.","Na pánvi vhodné do trouby rozpusť máslo, vlij těsto a krátce (3–4 minuty) opeč zespodu. Přidej lesní ovoce.","Dopeč v troubě při 180 °C cca 25–30 minut, dokud těsto neztuhne a povrch lehce nezezlátne. Roztrhej na větší kusy, případně krátce opeč a podávej posypané moučkovým cukrem."],"tip":"Úpravy: zakysaná smetana nahrazena 125 g bílého jogurtu; citronová kůra vynechána.","nutrition":"Orientačně na 1 porci: cca 765 kcal · B 44 g · T 28 g · S 76 g. Počítáno s polotučným tvarohem.","image":""},{"id":"006","title":"Proteinové langoše z cottage sýra","category":"PROTEINOVÉ JÍDLO","facts":[["Porce","2 langoše"],["Příprava","10 min"],["Pečení","20–25 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"Těsto","items":["225 g cottage sýra","2 vejce","60 g hladké mouky","½ lžičky soli"]},{"group":"Na dokončení","items":["100 g bílého jogurtu","1 stroužek česneku","1 lžička oleje","40 g strouhaného sýra","2 lžíce kečupu"]},{"group":"Volitelné varianty","items":["česnekový olej nebo cheddar místo běžné oblohy"]}],"steps":["Cottage sýr, vejce, mouku a sůl rozmixuj nebo důkladně promíchej do hladšího těsta.","Těsto rozděl na dvě části a rozetři na plech s pečicím papírem do tvaru langošů o průměru cca 18–20 cm.","Peč při 180 °C přibližně 20–25 minut, až povrch zpevní a lehce zezlátne.","Jogurt smíchej s prolisovaným česnekem a olejem. Hotové langoše směsí potři, posyp sýrem a přidej kečup. Běžná obloha se už nezapéká.","Varianta: před koncem pečení potři česnekovým olejem a dopékej asi 5 minut. S cheddarem vrať do trouby ještě na cca 5 minut, dokud se sýr neroztaví."],"tip":"","nutrition":"Orientačně na 1 langoš bez oblohy: cca 290 kcal · B 23 g · T 10 g · S 27 g. S oblohou cca 430 kcal · B 30 g · T 17 g · S 35 g.","image":""},{"id":"007","title":"Indické Butter Chicken","category":"HLAVNÍ JÍDLO · Z TROUBY","facts":[["Porce","cca 4"],["Příprava","15 min"],["Pečení","cca 1 h"],["Obtížnost","snadná"],["Podávání","s rýží"]],"ingredients":[{"group":"","items":["600 g kuřecích prsou","400 ml kokosového mléka nebo 400 g bílého jogurtu","100 g rajčatového protlaku","100 g rajčatové passaty","20 g zázvoru","5 stroužků česneku","1 velká cibule, nadrobno nakrájená","3 lžíce garam masala","1 lžička kurkumy, 1 lžička kari a 1 lžička mletého kmínu","1 lžička sladké papriky","¼ lžičky skořice","½ lžičky mletého pepře","1 lžička soli","2 lžíce ghí nebo másla"]},{"group":"K podávání","items":["cca 300 g rýže (suché) pro 4 porce"]}],"steps":["Troubu předehřej na 200 °C. Kuřecí prsa ponech ve větších kusech, aby zůstala šťavnatá.","Všechny ingredience dej do mísy. Česnek prolisuj, zázvor nastrouhej a vše důkladně promíchej.","Směs přesuň do zapékací nádoby (cca 20 × 30 cm), přikryj a peč 40 minut při 200 °C. Pak odkryj a peč ještě cca 20 minut, dokud maso není propečené a omáčka lehce nezhoustne.","Mezitím uvař rýži podle návodu.","Po upečení kuřecí maso roztrhej dvěma vidličkami a promíchej s omáčkou. Podávej s rýží."],"tip":"S kokosovým mlékem je omáčka krémovější a sladší, s jogurtem kyselejší a lehčí.","nutrition":"Orientačně na 1 porci bez rýže: s kokosovým mlékem cca 485 kcal · B 38 g · T 31 g · S 14 g; s jogurtem cca 355 kcal · B 39 g · T 13 g · S 16 g. Rýže (75 g suché na porci) přidá cca 260 kcal.","image":""},{"id":"008","title":"Salát s rýžovými nudlemi a arašídovou omáčkou","category":"SALÁT · BOWL","facts":[["Porce","2"],["Příprava","20 min"],["Vaření","cca 15 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"Salát","items":["120 g rýžových nudlí (suchých)","300 g kuřecích prsou","150 g zelí","100 g mrkve","100 g avokáda","150 g okurky","100 g edamame","20 g arašídů","1 lžíce oleje na opečení kuřete","sůl, pepř, ½ lžičky sladké papriky a ½ lžičky sušeného česneku na kuře"]},{"group":"Arašídová omáčka","items":["32 g arašídového másla (cca 2 lžíce)","1 lžíce sójové omáčky","½ lžičky medu","½ lžičky citronové šťávy","2–4 lžíce teplé vody na zředění","chilli nebo wasabi – dle chuti"]}],"steps":["Rýžové nudle připrav podle návodu na obalu. Edamame uvař nebo rozmraz podle návodu.","Kuřecí prsa osol, opepři, okořeň paprikou a česnekem a opeč na oleji cca 6–7 minut z každé strany, dokud nejsou uvnitř propečená. Nech krátce odpočinout a nakrájej na proužky. Zelí, mrkev a okurku nakrájej najemno, avokádo na plátky.","Arašídové máslo rozmíchej se sójovou omáčkou, medem a citronovou šťávou. Po lžících přidávej teplou vodu, až má omáčka konzistenci hustší smetany. Podle chuti přidej chilli nebo wasabi.","Nudle, zeleninu, edamame a kuře rozděl do misek. Přelij omáčkou a posyp arašídy."],"tip":"Jarní cibulka a sezam jsou volitelné.","nutrition":"Orientačně na 1 porci: cca 795 kcal · B 50 g · T 32 g · S 75 g. Včetně oleje na opečení kuřete; jarní cibulka a sezam nejsou započítány.","image":""},{"id":"009","title":"Katsu curry s nudlemi (kuře / tofu)","category":"HLAVNÍ JÍDLO · KARI","facts":[["Porce","2"],["Příprava","20 min"],["Vaření","cca 30 min"],["Obtížnost","střední"]],"ingredients":[{"group":"Omáčka","items":["1 cibule","2 stroužky česneku","kousek zázvoru velikosti palce (cca 15 g)","1 mrkev","1 paprika","3 lžíce másla nebo veganského másla (na smažení)","4 lžíce (50 g) hladké mouky","1½ lžíce kari prášku","750 ml zeleninového vývaru","1 lžíce sójové omáčky","1 lžíce kečupu","volitelně 1 lžíce agáve nebo javorového sirupu pro sladší chuť","sůl – dle chuti","200 g udon nudlí (nebo jiných předvařených nudlí)"]},{"group":"Kuře / tofu","items":["200 g tofu nebo kuřecích prsou","4 lžíce kukuřičného škrobu","½ lžičky soli, ½ lžičky pepře a 1 lžička sladké papriky","5 lžic rostlinného mléka","½ hrnku (50 g) strouhanky – nejlépe panko","cca 100 ml oleje na smažení (část zůstane na pánvi)"]}],"steps":["Cibuli, česnek, zázvor, mrkev a papriku nakrájej a orestuj na másle nebo veganském másle cca 5 minut.","Vsyp mouku a kari a minutu promíchávej, aby se mouka opekla.","Zalij vývarem, přidej sójovou omáčku, kečup, případně agáve nebo javorový sirup a podle chuti osol.","Vař cca 10–15 minut, dokud omáčka nezhoustne. Pak přidej nudle a prohřej je v omáčce.","Kukuřičný škrob smíchej se solí, pepřem a paprikou.","Tofu rozpul (kuřecí prsa rozkroj na dva tenčí plátky o tloušťce cca 1,5 cm) a obaluj postupně ve škrobu, rostlinném mléce, znovu ve škrobu, znovu v mléce a nakonec ve strouhance.","Smaž na oleji rozehřátém na cca 170 °C dozlatova a do křupava – tofu cca 3–4 minuty z každé strany, kuře cca 4–5 minut z každé strany, dokud není uvnitř propečené. Podávej na nudlích v kari omáčce."],"tip":"Podle chuti přidej vejce natvrdo, jarní cibulku nebo další zeleninu.","nutrition":"Orientačně na 1 porci (ze 2): s tofu cca 740 kcal · B 21 g · T 28 g · S 98 g; s kuřetem cca 770 kcal · B 32 g · T 29 g · S 98 g. Bez volitelného sirupu.","image":""},{"id":"010","title":"Pálivé arašídové udon nudle","category":"HLAVNÍ JÍDLO · NUDLE","facts":[["Porce","1"],["Příprava","5 min"],["Vaření","cca 10 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"","items":["1 balení korejských udon nudlí (200–250 g čerstvých pšeničných nudlí)","3 lžíce arašídového másla","1½ lžíce sójové omáčky","1 lžíce čínského černého octa (jde i jiný ocet)","2 stroužky česneku","kousek zázvoru (cca 1 cm)","2 lžíce chilli oleje","1 lžička sezamového oleje","1½ lžíce cukru nebo medu","¼ lžičky sečuánského chilli","4 lžíce vody z vaření nudlí","1 jarní cibulka","1 lžíce nasekaných arašídů","1 lžička sezamových semínek"]}],"steps":["Nudle uvař podle návodu a odlož si 4 lžíce vody z vaření.","Arašídové máslo, sójovou omáčku, ocet, prolisovaný česnek, nastrouhaný zázvor, chilli a sezamový olej, cukr nebo med a sečuánské chilli promíchej v míse.","Přidej vodu z nudlí a zamíchej do hladké omáčky.","Uvařené nudle promíchej s omáčkou, posyp jarní cibulkou, sezamovými semínky a arašídy a ihned podávej."],"tip":"Pro pálivější verzi pokapej chilli olejem při podávání.","nutrition":"Orientačně s porcí cca 250 g nudlí: cca 1 020 kcal · B 24 g · T 62 g · S 95 g.","image":""},{"id":"011","title":"Domácí kuřecí döner","category":"HLAVNÍ JÍDLO · DÖNER","facts":[["Porce","2 kebaby"],["Příprava","20 min"],["Vaření","cca 10 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"","items":["2 placky (fladenbrot / flatbread), každá cca 100 g","1 velké rajče","½ okurky","½ červené cibule","1 stroužek česneku","250 g kuřecího masa","4 listy červeného nebo bílého zelí","250 g bílého jogurtu","½ citronu","2 lžíce nasekané petržele","1 lžička soli, ½ lžičky chilli vloček, 2 lžičky gyrosového koření","1 lžíce oleje na opečení masa"]}],"steps":["Rajče, okurku a cibuli nakrájej, zelí nakrájej na tenké proužky.","Jogurt smíchej s prolisovaným česnekem, šťávou z půlky citronu, nasekanou petrželí a polovinou soli.","Kuřecí maso nakrájej na proužky, okořeň gyrosovým kořením, chilli vločkami a zbytkem soli a opeč na oleji cca 6–8 minut, dokud není uvnitř propečené.","Placky nahřej, naplň masem, zeleninou a zelím a přidej jogurtovou omáčku."],"tip":"Jako vylepšení lze přidat sýr – například fetu.","nutrition":"Orientačně na 1 döner: cca 560 kcal · B 43 g · T 12 g · S 65 g. Počítáno s plackou cca 100 g.","image":""},{"id":"012","title":"Pečený cheesecake","category":"DEZERT · PEČENÝ","facts":[["Porce","12 dílků"],["Příprava","20 min"],["Pečení","15 min při 180 °C + 50 min při 120 °C"],["Chlazení","min. 4 h, ideálně přes noc"],["Obtížnost","střední"],["Forma","Ø 23–24 cm"]],"ingredients":[{"group":"Korpus","items":["200 g máslových sušenek","cca 70 g rozpuštěného másla"]},{"group":"Náplň","items":["1 kg cream cheese Philadelphia","3 vejce","150 g cukru","80 ml smetany ke šlehání"]},{"group":"Na pečení a ozdobu","items":["1 sklenice vody na druhý plech pro vysokou vlhkost při pečení","200 ml smetany ke šlehání na ozdobu","posyp dle chuti (např. ovoce, kakao, strouhaná čokoláda)"]}],"steps":["Sušenky nadrť a smíchej s rozpuštěným máslem. Směs natlač do formy a utlač.","Philadelphii, cukr a 80 ml smetany pomalu míchej, ať se vše spojí. Nešlehej. Vejce přidávej po jednom.","Náplň nalij na sušenky a nech aspoň 5 minut odstát. Pak několikrát lehce pohni formou dokola, aby vyšly bublinky.","Troubu nastav na 180 °C (když ji nemůžeš nastavit přesně, raději méně než více). Na druhý plech přidej sklenici vody pro zvýšení vlhkosti v troubě.","Dort peč 15 minut, pak sniž teplotu na 120 °C a peč ještě 50 minut.","Troubu během pečení neotvírej, jinak unikne pára a dort nebude vláčný, ale suchý.","Troubu vypni, dort vyndej a nech vychladnout při pokojové teplotě. Potom ho dej aspoň na 4 hodiny do lednice, ideálně přes noc.","200 ml smetany vyšlehej, dej na vrch dortu a posyp dle chuti."],"tip":"","nutrition":"Orientačně na 1 z 12 dílků bez šlehačky: cca 420 kcal · B 8 g · T 31 g · S 27 g. Se šlehačkou cca 475 kcal · B 8 g · T 37 g · S 28 g.","image":""},{"id":"013","title":"Makové halušky z jogurtového těsta s dušenými jablky","category":"SLADKÉ JÍDLO · HALUŠKY","facts":[["Porce","cca 4"],["Příprava","20 min"],["Vaření","cca 20 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"Těsto","items":["400 g bílého jogurtu (nejraději 10% smetanový; na odlehčenou verzi jde i řecký)","1 vejce","1 lžička soli","120 g hladké mouky","120 g pšeničné krupice (nebo jen mouka)"]},{"group":"Na dokončení","items":["50 g mletého máku","40 g cukru (dle chuti)","40 g rozpuštěného másla"]},{"group":"Dušená jablka","items":["3 větší jablka","20 g másla","20–40 g skořicového cukru"]}],"steps":["Jogurt, vejce a sůl smíchej. Pak přidej mouku a krupici.","Těsto nech 15 minut odstát, aby krupice nasákla.","Těsto protlač přes haluškovač do vroucí osolené vody.","Vař, dokud halušky nevyplavou na povrch, pak ještě 1–2 minuty. Slij.","Uvařené halušky smíchej s rozpuštěným máslem, mletým mákem a cukrem.","Jablka nakrájej na plátky a podus na másle se skořicovým cukrem cca 10–12 minut, dokud nezměknou. Podávej k haluškám."],"tip":"Jogurtové těsto se hodí i na bryndzové halušky.","nutrition":"Orientačně na 1 porci (ze 4): cca 665 kcal · B 13 g · T 29 g · S 86 g. Počítáno s 10% jogurtem.","image":""},{"id":"014","title":"Marry Me krevetové těstoviny","category":"HLAVNÍ JÍDLO · TĚSTOVINY","facts":[["Porce","3"],["Příprava","10 min"],["Vaření","cca 25 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"Krevety","items":["200 g velkých krevet (loupaných, bez střívka)","½ lžíce uzené papriky","¾ lžíce italského koření","¼ lžičky černého pepře","¾ lžičky soli","1½ lžíce oleje ze sklenice se sušenými rajčaty"]},{"group":"Omáčka","items":["3 lžíce rajčatového protlaku","cca 60 g nakrájených sušených rajčat","1 lžíce italského koření","⅓ lžičky sladké uzené papriky","½ lžičky soli","¾ lžičky sušené bazalky","cca 60 g nasekaného špenátu nebo petrželové natě","2 lžíce másla","2 lžíce nadrobno nasekané cibule","2–3 stroužky nadrobno nasekaného česneku","250 ml zeleninového vývaru","100 ml smetany ke šlehání","cca 100 g strouhaného parmezánu","čerstvá bazalka a parmezán na ozdobu"]},{"group":"Těstoviny","items":["200 g penne (suchých)"]}],"steps":["Penne uvař v osolené vodě na skus podle návodu na obalu a sceď.","Krevety promíchej s paprikou, italským kořením, solí a pepřem, aby byly rovnoměrně obalené.","Krevety opékej na oleji ze sušených rajčat na středním ohni cca 2 minuty z každé strany, až jsou neprůsvitné, růžové a stočené do tvaru C. Přepečené se stáčejí do tvaru O.","Krevety odlož stranou.","Na stejné pánvi rozpusť máslo na mírně středním ohni. Přidej česnek, cibuli, sušená rajčata, protlak, italské koření, papriku, sůl a sušenou bazalku. Restuj cca 2 minuty.","Přidej vývar, smetanu a špenát nebo petrželovou nať. Vař cca 5 minut, až omáčka zhoustne. Vmíchej parmezán, dokud se nerozpustí.","Jemně vmíchej scezené těstoviny, přidej krevety a opatrně znovu promíchej. Ozdob čerstvou bazalkou a posyp parmezánem."],"tip":"Místo krevet jde použít například i kuře. Samozřejmostí je použití i jiných těstovin, dle chuti.","nutrition":"Orientačně na 1 porci: cca 740 kcal · B 39 g · T 38 g · S 59 g.","image":""},{"id":"015","title":"Pečené kuřecí strips obalené v cornflakes","category":"HLAVNÍ JÍDLO · KUŘE","facts":[["Porce","4"],["Příprava","15 min"],["Pečení","25 min při 180 °C (horký vzduch 160 °C)"],["Obtížnost","snadná"]],"ingredients":[{"group":"Kuře","items":["650 g kuřecího masa (strips)","cca 190 g řeckého jogurtu 0 %","cca 200 g cornflakes","2 lžičky sladké papriky, 1½ lžičky soli, 1 lžička granulovaného česneku, ½ lžičky chilli vloček (na marinádu)","1 lžička sladké papriky, ½ lžičky soli, ½ lžičky granulovaného česneku, špetka chilli vloček (do cornflakes)"]},{"group":"Dip","items":["50 g řeckého jogurtu 0 %","10 g light majonézy","10–15 g srirachy (podle toho, jak ostré to chceš)","dle chuti česnek a bylinky"]}],"steps":["Kuřecí strips promíchej s jogurtem a kořením na marinádu. Můžeš nechat 30 minut marinovat v lednici.","V jiné míse rozdrť cca 200 g cornflakes a přidej do nich koření do cornflakes.","Kuře obal v rozdrcených cornflakes a přitlač, aby obal držel.","Rozlož na plech vyložený pečicím papírem a peč v troubě při 180 °C (horký vzduch 160 °C) 25 minut, dokud není maso uvnitř propečené.","Dip smíchej z jogurtu, majonézy, srirachy a případně česneku a bylinek.","Podávej s dipem a přílohou dle libosti – zelenina, salát, pečené brambory nebo hranolky."],"tip":"Místo sriracha dipu se velmi hodí také wasabi dip (sriracha se nahradí wasabi pastou).","nutrition":"Orientačně na 1 porci (ze 4) bez přílohy, včetně dipu: cca 420 kcal · B 47 g · T 3 g · S 44 g.","image":""},{"id":"016","title":"Obalované šťavnaté žampiony z trouby","category":"BEZMASÉ JÍDLO · Z TROUBY","facts":[["Porce","3"],["Příprava","20 min"],["Pečení","cca 30 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"","items":["500 g žampionů","3 vejce","cca 120 g strouhanky na obalení","1 lžička soli","½ lžičky mletého pepře","1 lžička sladké mleté papriky","1 lžička sušeného česneku","2 lžíce oleje nebo rozpuštěného sádla","40 g strouhaného parmezánu","2 lžíce nasekané petrželové natě"]}],"steps":["Žampiony očisti a ty větší rozpul. Nožičky můžeš nechat nebo odstranit, záleží na osobní preferenci.","Připrav 2 misky: v první rozšlehej vejce, osol, opepři a přidej sušený česnek a sladkou papriku, ve druhé smíchej strouhanku s parmezánem.","Každý klobouk obal postupně ve vejci a ve strouhance, nejlepší je toto zopakovat, aby měl každý žampion 2 vrstvy.","Troubu předehřej na 200 °C. Plech vyložený pečicím papírem lehce potři olejem nebo sádlem.","Obalené klobouky rozlož v jedné vrstvě, potři nebo pokapej zbytkem oleje a posyp petrželovou natí.","Peč asi 30 minut, až budou zlatavé; v polovině pečení je můžeš otočit.","Podávej například s vařenými bramborami a oblíbeným dipem."],"tip":"Do strouhanky můžeš přidat různé koření pro různé ochucení.","nutrition":"Orientačně na 1 porci: cca 365 kcal · B 20 g · T 18 g · S 30 g. Počítáno s tím, že část obalu zůstane v miskách.","image":""},{"id":"017","title":"Špagety aglio, olio e peperoncino","category":"HLAVNÍ JÍDLO · TĚSTOVINY","facts":[["Porce","3"],["Příprava","5 min"],["Vaření","15 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"","items":["350 g silnějších špaget (suchých)","5 stroužků česneku","1 chilli paprička nebo 1 lžička chilli vloček","cca 30 g petrželky","70 ml extra panenského olivového oleje","cca 30 g strouhaného parmezánu","sůl do vody na těstoviny a na dochucení"]}],"steps":["Česnek oloupej a můžeš ho buď utřít, prolisovat, nebo nakrájet na plátky – já osobně preferuji utřený, případně lisovaný.","Pokud používáš čerstvé chilli, podélně ho rozkroj, podle chuti odstraň semínka (s nimi je ostřejší) a jemně nasekej.","Petrželku omyj, osuš a jemně nasekej.","Uvař špagety v osolené vroucí vodě, o cca 2 minuty kratší dobu, než uvádí obal.","Na pánvi rozehřej olej, přidej česnek a chilli a na mírně středním ohni smaž asi 5 minut. Často míchej, aby se nic nepřipálilo.","Když jsou těstoviny zhruba ze tří čtvrtin uvařené, přendej je do pánve s olejem. Odlej si cca hrnek vody ze špaget.","Dovař je na pánvi a po troškách přidávej vodu z vaření, aby vznikla krémová emulze.","Sundej z ohně, vmíchej většinu nasekané petrželky. Posyp nastrouhaným parmezánem a podávej."],"tip":"Použij kvalitní extra panenský olivový olej, jídlo má jen pár surovin. Na kvalitě špaget velmi záleží – značky jako Rummo nebo La Molisana jsou lepší kvůli poréznosti a hrubšímu povrchu, který lépe drží omáčku.","nutrition":"Orientačně na 1 porci: cca 660 kcal · B 18 g · T 25 g · S 86 g.","image":""},{"id":"018","title":"Chicken fajita","category":"HLAVNÍ JÍDLO · Z TROUBY","facts":[["Porce","4"],["Příprava","15 min"],["Pečení","20 min + 5 min se sýrem"],["Obtížnost","snadná"],["Trouba","200 °C horký vzduch"]],"ingredients":[{"group":"Základ","items":["600 g kuřecích prsou na proužky","3 papriky (červená, žlutá a zelená) na proužky","1 velká cibule na proužky","200 g žampionů na plátky","2 lžíce olivového oleje","šťáva z ½ citronu","3 stroužky česneku, prolisované","4 velké tortilly (nebo 8 menších)"]},{"group":"Koření","items":["1 lžička soli","1 lžička mleté papriky","1 lžička kari","1 lžička česnekového prášku","½ lžičky pepře","1 lžička římského kmínu"]},{"group":"Na zapečení","items":["100 g kukuřice","150 g strouhané light mozzarelly nebo cheddaru"]},{"group":"Domácí jogurtovo-česneková omáčka","items":["200 g bílého jogurtu","1 lžička česnekového prášku a 1 čerstvý stroužek česneku","1 lžíce citronové šťávy","sůl, pepř a případně bylinky dle chuti"]}],"steps":["Kuřecí prsa, papriky, cibuli a žampiony dej rovnou na plech.","Přidej olivový olej, citronovou šťávu, prolisovaný česnek a všechno koření. Vše důkladně promíchej rukama.","Peč v předehřáté troubě při 200 °C (horký vzduch) cca 20 minut, dokud není kuře uvnitř propečené.","Poté navrch rozprostři kukuřici a strouhanou light mozzarellu nebo cheddar a zapékej dalších 5 minut, dokud se sýr neroztaví.","Omáčku smíchej z jogurtu, česnekového prášku, prolisovaného česneku, citronové šťávy, soli, pepře a případně bylinek.","Podávej s tortilami a omáčkou – tortily můžeš navíc krátce zapéct nebo nahřát na pánvi."],"tip":"Jako další dip se velmi hodí guacamole.","nutrition":"Orientačně na 1 porci bez tortilly: cca 410 kcal · B 45 g · T 16 g · S 17 g. S jednou velkou tortillou cca 610 kcal · B 51 g · T 19 g · S 57 g.","image":""},{"id":"019","title":"Kuřecí wok se zeleninou a sójovou omáčkou","category":"HLAVNÍ JÍDLO · WOK","facts":[["Porce","2–3"],["Příprava","20 min"],["Vaření","cca 12 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"Maso a zelenina","items":["200 g kuřecích prsou","½ lžičky soli, ½ lžičky pepře, 1 lžička sušeného česneku","2 lžíce solamylu (kukuřičného škrobu) na obalení","200 g žampionů","1 střední mrkev","1 střední červená cibule","1 červená paprika","100 g hráškových lusků","3 stroužky česneku","zelená část ze dvou jarních cibulek","2 lžíce oleje na smažení"]},{"group":"Omáčka","items":["3 lžíce světlé sójové omáčky","2 lžíce tmavé sójové omáčky","1–2 lžičky sriracha omáčky – dle chuti","150 ml vody + 2 lžičky solamylu"]},{"group":"K podávání","items":["rýže nebo nudle dle chuti"]}],"steps":["Nejdříve vše nakrájej: kuřecí prsa na menší kostky, žampiony na šestiny, mrkev a papriku na silnější nudličky, cibuli na větší kousky, česnek na plátky a zelenou část jarní cibulky na kolečka.","Kuřecí maso dej do misky a promíchej se solí, pepřem a sušeným česnekem.","Zasyp solamylem a v něm hezky obal.","Wok pánev s olejem pořádně rozpal a přidej do ní obalené maso.","Maso rozprostři po dnu a nech minutu opéct.","Pak za občasného promíchávání opékej další dvě minuty, dokud není maso uvnitř propečené.","Přidej žampiony a společně opékej další 3 minuty.","Poté přidej mrkev, cibuli, papriku a hráškové lusky a opékej další 2 minuty.","Přidej plátky česneku a opékej poslední minutu.","Dochuť omáčkami (dvěma druhy sójové a srirachou).","Zalij solamylem rozmíchaným ve vodě.","Minutu nech projít varem, až omáčka zhoustne.","Dochuť solí, pepřem a případně i sójovou omáčkou.","Promíchej, vypni plotnu a nech 2 minuty odstát.","Na úplný závěr vmíchej zelenou část jarní cibulky a servíruj s rýží nebo nudlemi."],"tip":"Lze přidat i jinou zeleninu – zelí, brokolici. Podávej s rýží nebo nudlemi.","nutrition":"Orientačně na 1 porci bez přílohy (ze 3 porcí): cca 285 kcal · B 20 g · T 11 g · S 22 g. Pro 2 větší porce cca 425 kcal na porci.","image":""},{"id":"020","title":"Korejské popcorn chicken","category":"HLAVNÍ JÍDLO · KUŘE","facts":[["Porce","cca 2"],["Příprava","15 min"],["Smažení","cca 15 min"],["Obtížnost","střední"]],"ingredients":[{"group":"Kuře","items":["400 g kuřecího masa","1 lžička soli a ½ lžičky pepře","2 stroužky česneku, prolisované (nebo 1 lžička česnekového prášku)"]},{"group":"Těstíčko","items":["½ hrnku (cca 60 g) kukuřičného nebo bramborového škrobu","¼ hrnku (cca 60 ml) studené vody","cca 30 g suchého škrobu na doobalení","olej na smažení (cca 500 ml, část zůstane v hrnci)"]},{"group":"Omáčka","items":["2 lžíce gochujangu","1 lžíce sójové omáčky","1 lžíce gochugaru (korejské chilli vločky)","1 lžíce medu nebo cukru","2 lžíce mirinu (rýžové víno)","volitelně 1 stroužek česneku, prolisovaný"]},{"group":"Další ingredience","items":["1 jarní cibulka a 1 lžička sezamových semínek na posypání","příloha – např. rýže nebo zelenina"]}],"steps":["Kuře nakrájej na kousky o velikosti cca 2–3 cm a promíchej ho se solí, pepřem a česnekem.","Těstíčko: kukuřičný škrob a vodu rozmíchej na hustou kaši.","Smažení: těstíčko nalij ke kuřeti, přebytek nech okapat, kousky obal ještě v suchém škrobu a smaž v oleji rozehřátém na 170–175 °C cca 5–6 minut dozlatova a do křupava, dokud není maso uvnitř propečené. Pro extra křupavost můžeš po krátkém odpočinku smažit ještě 1–2 minuty podruhé.","Omáčka: všechny suroviny na omáčku smíchej na pánvi a 2 minuty povař, nebo dokud nemá omáčka požadovanou hustotu.","Obal a servíruj: usmažené kuře obal v omáčce. Podle chuti ozdob například jarní cibulkou a sezamem."],"tip":"Příloha dle obliby – např. rýže nebo zelenina.","nutrition":"Orientačně na 1 porci bez přílohy: cca 590 kcal · B 48 g · T 18 g · S 53 g.","image":""},{"id":"021","title":"Brunch burger s avokádem, uzeným lososem a sázeným vejcem","category":"BRUNCH · BURGER","facts":[["Porce","2 burgery"],["Příprava","10 min"],["Vaření","cca 10 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"","items":["2 brioche housky na burger (každá cca 70 g)","2 vejce","4 plátky uzeného lososa (cca 80 g)","1 zralé avokádo","pár listů salátu nebo rukoly","2 lžíce naložené červené cibule nebo cibulového chutney","2 lžíce omáčky dle chuti – sriracha mayo, BBQ omáčka nebo jogurtovo-majonézový dip","sůl a pepř","10 g másla na smažení"]}],"steps":["Avokádo nakrájej na tenké plátky.","Na pánvi rozpusť polovinu másla a housky opékej řeznou stranou dolů dozlatova.","Na stejné pánvi rozpusť zbytek másla na mírně středním ohni. Opatrně rozklepni vejce a smaž 2–3 minuty, až jsou bílky pevné a žloutky stále tekuté.","Spodní housku potři omáčkou, přidej listy salátu, plátky avokáda, naloženou cibuli nebo chutney, uzeného lososa a navrch sázená vejce.","Ochuť pepřem a solí a přiklop horní polovinou housky."],"tip":"Lze přidat např. sýr, rajče nebo další ingredience dle chuti.","nutrition":"Orientačně na 1 burger s jogurtovým dipem: cca 615 kcal · B 26 g · T 37 g · S 47 g. S majonézovou omáčkou o cca 65 kcal více.","image":""},{"id":"022","title":"Snídaňový bagel s vejcem, lososem a avokádem","category":"SNÍDANĚ · BAGEL","facts":[["Porce","1"],["Příprava","10 min"],["Vaření","cca 8 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"Základ","items":["1 bagel (cca 100 g)","1 vejce","2 lžíce mléka","1 lžička másla nebo oleje na pánev"]},{"group":"Náplň","items":["cca 50 g okurky","cca 50 g uzeného lososa","½ avokáda"]},{"group":"Pomazánka a dochucení","items":["30 g cream cheese Philadelphia nebo cottage sýra","1 lžička nasekaného kopru","šťáva z ¼ citronu","sůl a pepř"]}],"steps":["V misce rozmíchej vejce s mlékem, solí a pepřem.","Bagel rozkroj na půl. Na pánvi na středním ohni rozehřej máslo nebo olej a obě poloviny bagelu polož řeznou stranou dolů.","Bagel zalij vajíčkem tak, aby bylo všude okolo bagelu. Přikryj pokličkou a nech cca 3–4 minuty ztuhnout; vejce neotáčej.","Okurku nakrájej na plátky. Z cottage sýra nebo Philadelphie udělej pomazánku se solí, pepřem, koprem a citronovou šťávou.","Hotový bagel s vajíčkem překlop z pánve přímo na talíř, obě strany bagelu potři pomazánkou, boční strany vajíčka překlop dovnitř a vlož plátky okurky, avokádo a lososa.","Podle chuti dochuť solí a pepřem, pokapej trochou citronové šťávy a překlop druhou půlku bagelu, čímž ho uzavřeš."],"tip":"Do vajíčka lze přidat trochu sýra.","nutrition":"Orientačně na 1 bagel s Philadelphií: cca 710 kcal · B 34 g · T 36 g · S 64 g. S cottage sýrem o cca 40 kcal méně.","image":""},{"id":"023","title":"Korejský okurkový salát (Oi Muchim)","category":"PŘÍLOHA · SALÁT","facts":[["Porce","cca 2–3"],["Příprava","15–20 min (bez vaření)"],["Obtížnost","snadná"]],"ingredients":[{"group":"Okurky","items":["200 g okurek","1 lžička soli (na vypocení vody)"]},{"group":"Zálivka","items":["2 jarní cibulky, nadrobno nakrájené","1 stroužek česneku, prolisovaný","½ lžičky gochugaru (korejské chilli, dle pálivosti)","1 lžíce rýžového octa","1 lžíce sójové omáčky","½ lžíce oleje z praženého sezamu","1 lžička cukru, medu nebo javorového sirupu"]},{"group":"Na posypání","items":["1 lžička praženého sezamu"]}],"steps":["Vypocení okurek: okurky nakrájej na tenčí půlměsíčky nebo špalíčky. Promni je se solí a nech 5–15 minut stát, aby pustily vodu.","Osušení: okurky krátce propláchni (pokud byly hodně osolené), slij v sítu a jemně osuš utěrkou, aby salát nebyl vodnatý.","Zálivka: v misce rozmíchej česnek, gochugaru, ocet, sójovou omáčku, sezamový olej, sladidlo a většinu jarní cibulky.","Promíchání a podávání: zálivku vlij k okurkám, dobře promíchej a posyp sezamem a zbytkem cibulky. Podávej hned, nebo nech 10–15 minut rozležet v lednici."],"tip":"Pokud nemáš čas, vynech vypocení, i tak je salát výborný. Tip na přípravu: celý proces dělej v uzavíratelné misce, abys mohl salát jednoduše protřepat a chutě se spojily.","nutrition":"Orientačně celé množství: cca 150 kcal · B 3 g · T 8 g · S 15 g, tedy při 2 porcích cca 75 kcal a při 3 porcích cca 50 kcal na porci.","image":""},{"id":"024","title":"Vánoční kapustnica","category":"POLÉVKA · VÁNOČNÍ","facts":[["Porce","6–7"],["Příprava","15 min"],["Vaření","cca 60 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"","items":["1–2 uzené klobásy podle velikosti, nejlépe 2 různé (celkem cca 300 g)","400 g uzené plece","cca 500 g kysaného zelí","2 cibule","4 stroužky česneku","4 bobkové listy","3 lžičky mleté papriky","1 lžička mletého černého pepře","1–2 lžičky soli (dle slanosti klobásy a zelí, dochuť až na konci)","20–30 g sušených hřibů nebo 200 g opečených žampionů na pánvi","2 litry vody nebo vývaru","2 lžíce vepřového sádla"]},{"group":"K podávání","items":["čerstvý chléb","zakysaná smetana (volitelně)"]}],"steps":["Sušené houby namoč aspoň na 30 minut do teplé vody; vodu z namáčení můžeš přidat do polévky.","Nakrájenou cibuli pomalu osmahni na sádle. Až zesklovatí, přidej nahrubo nasekaný česnek a bobkové listy a smaž 2–3 minuty, až zavoní. Vmíchej papriku a pepř.","Přidej silněji nakrájené klobásy a nech je pustit šťávu. Restuj na mírném ohni, pomalejší postup je lepší než rychlé smažení na vysokém.","Přidej kysané zelí. Můžeš ho propláchnout studenou vodou, aby bylo méně kyselé a slané, a nakrátit; autorka to nedělá.","Zelí promíchej s cibulí a klobásou, přidej uzenou plec ve větších kusech a pár minut orestuj.","Zalij vodou nebo vývarem a přiveď k varu.","Přidej houby (množství uprav podle chuti) a vař 45–60 minut, dokud není plec měkká.","Plec vyndej, nakrájej na kousky a vrať do polévky. Vyndej bobkové listy, dochuť solí a pepřem.","Podávej s čerstvým chlebem, případně se zakysanou smetanou."],"tip":"Sušené houby můžeš před vařením namočit, chuť bude intenzivnější. Můžeš přidat i brambory.","nutrition":"Orientačně na 1 porci bez chleba a smetany: cca 330 kcal · B 20 g · T 23 g · S 9 g. Hodnota hodně závisí na tučnosti klobásy a plece.","image":""},{"id":"025","title":"Domácí kuřecí cikánská","category":"HLAVNÍ JÍDLO · KUŘE","facts":[["Porce","2"],["Příprava","15 min"],["Marinování","30 min (volitelně)"],["Vaření","cca 35 min"],["Obtížnost","snadná"]],"ingredients":[{"group":"Náplň","items":["250 g syrových kuřecích prsou","1½–2 velké cibule","1 stroužek česneku","2 lžíce hořčice","½ lžičky mletého černého pepře","1 lžička sušeného česneku","2 lžičky sladké mleté papriky","1 lžička soli","1 lžička cukru nebo medu","2 lžíce oleje na smažení","volitelně 100 g bílého jogurtu na naložení masa"]},{"group":"Houska","items":["2 housky nebo jiné pečivo"]}],"steps":["Kuřecí prsa opláchni, osuš a nakrájej na steaky. Lehce naklepej, ale nech je silnější. Z obou stran dochuť solí, pepřem, paprikou a sušeným česnekem.","Volitelně lze kuřecí naložit do výše uvedeného koření, prolisovaného česneku, bílého jogurtu a poloviny hořčice – bude vláčnější a chutnější. Dej na 30 minut do lednice.","Na středním ohni na pánev přidej lžíci oleje a nakrájenou cibuli, okořeň špetkou soli a pepře, přidej cukr nebo med a nech 20–25 minut pomalu zkaramelizovat, občas promíchej.","Když už je cibule skoro hotová, zvedni trochu teplotu, cibuli nahrň na stranu pánve, přidej zbytek oleje a naložené maso, které opeč cca 4–5 minut z každé strany, dokud není uvnitř propečené. Cibuli občas promíchej, ať se nepřipeče.","Hotové maso a cibuli odeber z pánve. Pánev nech rozpálenou a dej na ni obě poloviny housky řeznou stranou dolů, ať se lehce opečou.","Obě poloviny opečené housky potři zbytkem hořčice, naskládej maso a cibuli a přiklop."],"tip":"Kuřecí maso lze vyměnit i za vepřové, dle chuti.","nutrition":"Orientačně na 1 porci s houskou: cca 550 kcal · B 36 g · T 19 g · S 52 g. Jen náplň bez housky cca 355 kcal · B 31 g · T 17 g · S 17 g.","image":""}];
+}
+</script>
+<script>
+function startKucharka() {
+  "use strict";
+  var app = document.getElementById("app");
+  var q = document.getElementById("q");
+  var qClear = document.getElementById("qClear");
+  var recipes = (window.RECIPES || []).slice();
+
+  /* ---------- pomocné funkce ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function plural(n) { return n === 1 ? "recept" : (n >= 2 && n <= 4 ? "recepty" : "receptů"); }
+  function loadJSON(key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function saveJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  /* ---------- stav seznamu ---------- */
+  var state = { cat: null, query: "", sort: "cislo", quick: false };
+  var favs = loadJSON("kucharka:favs", []);
+  if (!Array.isArray(favs)) favs = [];
+  var cookMode = loadJSON("kucharka:cookmode", false) === true;
+
+  function isFav(id) { return favs.indexOf(id) !== -1; }
+  function toggleFav(id) {
+    var i = favs.indexOf(id);
+    if (i === -1) favs.push(id); else favs.splice(i, 1);
+    saveJSON("kucharka:favs", favs);
+    return isFav(id);
+  }
+
+  function catKey(r) {
+    return String(r.category || "").split("·")[0].trim().toUpperCase();
+  }
+  function catLabel(key) {
+    var s = key.toLowerCase();
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function categories() {
+    var counts = {}, order = [];
+    recipes.forEach(function (r) {
+      var k = catKey(r);
+      if (!k) return;
+      if (!(k in counts)) { counts[k] = 0; order.push(k); }
+      counts[k]++;
+    });
+    return order
+      .map(function (k, i) { return { key: k, label: catLabel(k), count: counts[k], i: i }; })
+      .sort(function (a, b) { return b.count - a.count || a.i - b.i; });
+  }
+
+  /* celkový čas: Příprava + Vaření/Pečení/Smažení (rozsah = horní hodnota,
+     součty typu „15 min + 50 min“ se sečtou) */
+  var TIME_LABELS = ["Příprava", "Vaření", "Pečení", "Vaření a pečení", "Smažení"];
+  function parseMinutes(value) {
+    var s = String(value || "").replace(/(\d+(?:[.,]\d+)?)\s*[–—-]\s*(\d+(?:[.,]\d+)?)\s*(h|min)\b/g, "$2 $3");
+    var total = 0, found = false, m;
+    var re = /(\d+(?:[.,]\d+)?)\s*(h|min)\b/g;
+    while ((m = re.exec(s)) !== null) {
+      found = true;
+      total += parseFloat(m[1].replace(",", ".")) * (m[2] === "h" ? 60 : 1);
+    }
+    return found ? total : null;
+  }
+  function totalMinutes(r) {
+    var sum = 0, found = false;
+    (r.facts || []).forEach(function (f) {
+      if (TIME_LABELS.indexOf(f[0]) === -1) return;
+      var v = parseMinutes(f[1]);
+      if (v !== null) { sum += v; found = true; }
+    });
+    return found ? sum : null;
+  }
+  function briefMeta(r) {
+    var parts = [];
+    (r.facts || []).forEach(function (f) {
+      if (f[0] === "Porce") parts.push("Porce " + f[1]);
+      else if (TIME_LABELS.indexOf(f[0]) !== -1) parts.push(f[0] + " " + f[1]);
+      else if (f[0] === "Obtížnost") parts.push(f[1]);
+    });
+    return parts.join(" · ");
+  }
+
+  /* ---------- hledání: bez diakritiky, více slov, shoda na začátku slova ---------- */
+  function queryTokens(query) {
+    return norm(query).split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  function hayWords(r) {
+    var text = [r.id, r.title, r.category].concat(
+      (r.ingredients || []).reduce(function (a, g) { return a.concat(g.items || []); }, [])
+    ).join(" ");
+    return norm(text).split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  function matchesQuery(r, tokens) {
+    if (!tokens.length) return true;
+    var words = hayWords(r);
+    return tokens.every(function (t) {
+      return words.some(function (w) { return w.indexOf(t) === 0; });
+    });
+  }
+  function highlightTitle(title, tokens) {
+    if (!tokens.length) return esc(title);
+    var out = "", last = 0, m;
+    var re = /[\p{L}\p{N}]+/gu;
+    while ((m = re.exec(title)) !== null) {
+      var word = m[0], nw = norm(word), hit = null;
+      for (var i = 0; i < tokens.length; i++) {
+        if (nw.indexOf(tokens[i]) === 0) { hit = tokens[i]; break; }
+      }
+      out += esc(title.slice(last, m.index));
+      if (hit) {
+        out += "<mark>" + esc(word.slice(0, hit.length)) + "</mark>" + esc(word.slice(hit.length));
+      } else {
+        out += esc(word);
+      }
+      last = m.index + word.length;
+    }
+    return out + esc(title.slice(last));
+  }
+
+  function filteredRecipes() {
+    var tokens = queryTokens(state.query);
+    var items = recipes.filter(function (r) {
+      if (state.cat === "__fav" && !isFav(r.id)) return false;
+      if (state.cat && state.cat !== "__fav" && catKey(r) !== state.cat) return false;
+      if (state.quick) {
+        var t = totalMinutes(r);
+        if (t === null || t > 30) return false;
+      }
+      return matchesQuery(r, tokens);
+    });
+    if (state.sort === "nazev") {
+      items.sort(function (a, b) { return a.title.localeCompare(b.title, "cs"); });
+    } else if (state.sort === "cas") {
+      items.sort(function (a, b) {
+        var ta = totalMinutes(a), tb = totalMinutes(b);
+        if (ta === null && tb === null) return 0;
+        if (ta === null) return 1;
+        if (tb === null) return -1;
+        return ta - tb;
+      });
+    } else {
+      items.sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
+    }
+    return items;
+  }
+  function isFiltered() {
+    return !!(state.cat || state.quick || queryTokens(state.query).length);
+  }
+  function clearFilters() {
+    state.cat = null; state.quick = false; state.query = "";
+    q.value = ""; paintSearchClear();
+  }
+
+  /* ---------- fotky: img/<id>.webp → jpg → jpeg → png, jinak nic ---------- */
+  function loadPhoto(img, r, onFail) {
+    if (!img) return;
+    var list = r.image ? [r.image] : ["webp", "jpg", "jpeg", "png"].map(function (e) {
+      return "img/" + encodeURIComponent(r.id) + "." + e;
+    });
+    var k = 0;
+    img.onload = function () { img.hidden = false; };
+    img.onerror = function () {
+      k++;
+      if (k < list.length) img.src = list[k];
+      else if (onFail) onFail();
+      else img.remove();
+    };
+    img.src = list[0];
+  }
+
+  /* ---------- seznam ---------- */
+  function renderHome() {
+    document.title = "Piškotův průvodce vařením";
+    var items = filteredRecipes();
+    var tokens = queryTokens(state.query);
+    var cats = categories();
+
+    var sub = isFiltered()
+      ? items.length + " z " + recipes.length + " receptů"
+      : recipes.length + " " + plural(recipes.length);
+
+    var chips = '<button type="button" class="chip" data-cat="" aria-pressed="' +
+      (!state.cat) + '">Vše<span class="cnt">' + recipes.length + "</span></button>";
+    chips += '<button type="button" class="chip" data-cat="__fav" aria-pressed="' +
+      (state.cat === "__fav") + '">★ Oblíbené<span class="cnt">' + favs.length + "</span></button>";
+    chips += cats.map(function (c) {
+      return '<button type="button" class="chip" data-cat="' + esc(c.key) + '" aria-pressed="' +
+        (state.cat === c.key) + '">' + esc(c.label) + '<span class="cnt">' + c.count + "</span></button>";
+    }).join("");
+
+    var toolbar =
+      '<div class="toolbar">' +
+        '<div class="chips" role="group" aria-label="Filtr podle kategorie">' + chips + "</div>" +
+        '<div class="controls">' +
+          '<label class="lbl" for="sortSel">Řadit:</label>' +
+          '<select id="sortSel" class="sort">' +
+            '<option value="cislo"' + (state.sort === "cislo" ? " selected" : "") + ">Podle čísla</option>" +
+            '<option value="nazev"' + (state.sort === "nazev" ? " selected" : "") + ">Podle názvu</option>" +
+            '<option value="cas"' + (state.sort === "cas" ? " selected" : "") + ">Nejrychlejší</option>" +
+          "</select>" +
+          '<button type="button" class="chip" id="quickBtn" aria-pressed="' + state.quick + '">Do 30 minut</button>' +
+          '<button type="button" class="random" id="randomBtn">Co dnes vařit?</button>' +
+        "</div>" +
+      "</div>";
+
+    var body;
+    if (!recipes.length) {
+      body = '<div class="empty"><p>Recepty se nepodařilo načíst. Zkontroluj, že vedle index.html leží soubor recipes.js.</p></div>';
+    } else if (!items.length) {
+      var msg = state.cat === "__fav" && !tokens.length && !state.quick
+        ? "Zatím nemáš žádné oblíbené recepty. Přidáš si je srdíčkem u receptu."
+        : "Nic jsme nenašli. Zkus jiný dotaz, nebo filtry vymaž.";
+      body = '<div class="empty"><p>' + msg + '</p>' +
+        '<button type="button" class="btn" id="clearBtn">Vymazat hledání a filtry</button></div>';
+    } else {
+      body = '<ul class="list">' + items.map(function (r) {
+        return '<li><a href="#/recept/' + encodeURIComponent(r.id) + '">' +
+          '<span class="n">' + esc(r.id) + "</span>" +
+          '<span class="th"><span class="init" aria-hidden="true">' + esc(String(r.title || "?").charAt(0)) + '</span>' +
+            '<img alt="" loading="lazy" data-id="' + esc(r.id) + '" hidden></span>' +
+          '<span class="t">' + highlightTitle(r.title, tokens) +
+            (isFav(r.id) ? '<span class="star" title="Oblíbený recept" aria-label="Oblíbený recept">★</span>' : "") +
+            '<span class="c">' + esc(r.category) + "</span></span>" +
+          '<span class="m">' + esc(briefMeta(r)) + "</span>" +
+          "</a></li>";
+      }).join("") + "</ul>";
+    }
+
+    app.innerHTML =
+      '<div class="sheet">' +
+        '<h1 class="home-title">Piškotův průvodce vařením</h1>' +
+        '<div class="home-sub">' + esc(sub) + "</div>" +
+        toolbar + body +
+      "</div>";
+
+    Array.prototype.forEach.call(app.querySelectorAll(".th img"), function (img) {
+      var r = recipes.filter(function (x) { return x.id === img.getAttribute("data-id"); })[0];
+      if (r) loadPhoto(img, r);
+    });
+    Array.prototype.forEach.call(app.querySelectorAll(".chip[data-cat]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var v = btn.getAttribute("data-cat");
+        state.cat = v === "" ? null : v;
+        renderHome();
+      });
+    });
+    document.getElementById("sortSel").addEventListener("change", function (e) {
+      state.sort = e.target.value;
+      renderHome();
+    });
+    document.getElementById("quickBtn").addEventListener("click", function () {
+      state.quick = !state.quick;
+      renderHome();
+    });
+    document.getElementById("randomBtn").addEventListener("click", function () {
+      var pool = items.length ? items : recipes;
+      if (!pool.length) return;
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      location.hash = "#/recept/" + encodeURIComponent(pick.id);
+    });
+    var clearBtn = document.getElementById("clearBtn");
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      clearFilters();
+      renderHome();
+    });
+  }
+
+  /* ---------- přepočet množství ---------- */
+  var FRAC = { "½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125 };
+  function parseNum(s) {
+    s = String(s).trim();
+    var last = s.charAt(s.length - 1);
+    if (FRAC[last] !== undefined) {
+      var whole = s.slice(0, -1).trim();
+      return (whole ? parseFloat(whole.replace(",", ".")) : 0) + FRAC[last];
+    }
+    return parseFloat(s.replace(",", "."));
+  }
+  function fmtNum(v) {
+    if (!isFinite(v)) return String(v);
+    if (v >= 100) return String(Math.round(v / 5) * 5);
+    if (v >= 20) return String(Math.round(v));
+    var whole = Math.floor(v + 1e-9);
+    var frac = v - whole;
+    var options = [[0, ""], [0.125, "⅛"], [0.25, "¼"], [1 / 3, "⅓"], [0.5, "½"], [2 / 3, "⅔"], [0.75, "¾"], [1, ""]];
+    var best = null;
+    options.forEach(function (o) {
+      if (best === null || Math.abs(frac - o[0]) < Math.abs(frac - best[0])) best = o;
+    });
+    if (Math.abs(frac - best[0]) <= 0.045) {
+      if (best[0] === 1) return String(whole + 1);
+      if (best[0] === 0) return String(whole);
+      return (whole ? String(whole) : "") + best[1];
+    }
+    var rounded = Math.round(v * 10) / 10;
+    return String(rounded).replace(".", ",");
+  }
+  var AMOUNT_RE = /(\d+(?:[.,]\d+)?[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛])(?:\s*[–—-]\s*(\d+(?:[.,]\d+)?[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛]))?(\s*(?:lžíce|lžíci|lžic|lžička|lžičky|lžiček|lžičku|balení|balíček|balíčky|balíčků|balíčku|stroužky|stroužek|stroužků|stroužku|hrnky|hrnků|hrnek|hrnku|kusy|kusů|kusu|kus|plátky|plátků|plátek|plátku|vejce|vajec|litry|litrů|litru|litr|sklenice|sklenic|kg|ml|g|l)\b)?/g;
+  /* tvary jednotek: [zlomek/desetinné, 1, 2–4, 5+] */
+  var UNIT_FORMS = {};
+  [["lžíce", "lžíce", "lžíce", "lžic"], ["lžičky", "lžička", "lžičky", "lžiček"],
+   ["stroužku", "stroužek", "stroužky", "stroužků"], ["hrnku", "hrnek", "hrnky", "hrnků"],
+   ["kusu", "kus", "kusy", "kusů"], ["plátku", "plátek", "plátky", "plátků"],
+   ["vejce", "vejce", "vejce", "vajec"], ["balíčku", "balíček", "balíčky", "balíčků"],
+   ["litru", "litr", "litry", "litrů"], ["sklenice", "sklenice", "sklenice", "sklenic"]
+  ].forEach(function (forms) {
+    forms.forEach(function (f) { UNIT_FORMS[f] = forms; });
+  });
+  UNIT_FORMS["lžíci"] = UNIT_FORMS["lžíce"];
+  UNIT_FORMS["lžičku"] = UNIT_FORMS["lžičky"];
+  function declineUnit(unit, value) {
+    var forms = UNIT_FORMS[unit];
+    if (!forms) return unit;
+    if (value === 1) return forms[1];
+    if (value % 1 !== 0) return forms[0];
+    if (value >= 2 && value <= 4) return forms[2];
+    return forms[3];
+  }
+  function scaleIngredient(text, factor) {
+    var escaped = esc(text);
+    return escaped.replace(AMOUNT_RE, function (match, n1, n2, unit, offset, full) {
+      var before = full.slice(0, offset);
+      var after = full.slice(offset + match.length);
+      /* neškáluj procenta, teploty a rozměry (Ø 23 cm, 23 × 13 cm) */
+      if (/^\s*(%|°)/.test(after)) return match;
+      if (/(Ø|×)\s*$/.test(before)) return match;
+      if (/^\s*×/.test(after)) return match;
+      if (factor === 1) return '<b class="amt">' + match + "</b>";
+      var a = fmtNum(parseNum(n1) * factor);
+      var out = a;
+      var shown = parseNum(a);
+      if (n2 !== undefined) {
+        var b = fmtNum(parseNum(n2) * factor);
+        out = a === b ? a : a + "–" + b;
+        shown = parseNum(b);
+      }
+      var unitOut = unit || "";
+      if (unit) {
+        var word = unit.trim();
+        unitOut = unit.slice(0, unit.length - word.length) + declineUnit(word, shown);
+      }
+      return '<b class="amt">' + out + unitOut + "</b>";
+    });
+  }
+
+  function parsePorce(r) {
+    var fact = (r.facts || []).filter(function (f) { return f[0] === "Porce"; })[0];
+    if (!fact) return null;
+    var m = String(fact[1]).match(/^\s*(?:cca\s*)?(\d+(?:[.,]\d+)?)\s*(.*)$/);
+    if (!m) return null;
+    var rest = m[2].trim();
+    if (/^[–—-]/.test(rest)) return null; /* rozsah „2–3“ → násobkový režim */
+    var unit = "";
+    var um = rest.match(/^([A-Za-zÁ-Žá-ž]+)/);
+    if (um) unit = um[1];
+    return { base: parseFloat(m[1].replace(",", ".")), unit: unit };
+  }
+  function porceLabel(value, unit) {
+    var num = fmtNum(value);
+    if (unit) return num + " " + unit;
+    var word = value === 1 ? "porce" : (value > 1 && value < 5 ? "porce" : "porcí");
+    if (value < 1) word = "porce";
+    return num + " " + word;
+  }
+
+  /* ---------- časovače v postupu ---------- */
+  var TIME_RE = /(?:(cca\s+|asi\s+|přibližně\s+|aspoň\s+|nejméně\s+)?(\d+(?:[.,]\d+)?)(?:\s*[–—-]\s*(\d+(?:[.,]\d+)?))?\s*(minut\w*|hodin\w*|sekund\w*))|(\b(?:dvě|tři)\s+minuty\b)|(\bminutu\b)|(\bhodinu\b)/g;
+  function stepHtml(text, recipeTitle) {
+    var escaped = esc(text);
+    return escaped.replace(TIME_RE, function (match, prefix, n1, n2, unit, wordMin, singleMin, singleHour, offset, full) {
+      var after = full.slice(offset + match.length);
+      if (/^\s*(kratší|delší)/.test(after)) return match; /* „o 2 minuty kratší“ není časovač */
+      var seconds;
+      if (wordMin) seconds = (wordMin.indexOf("tři") === 0 ? 3 : 2) * 60;
+      else if (singleMin) seconds = 60;
+      else if (singleHour) seconds = 3600;
+      else {
+        var v = parseFloat(String(n2 !== undefined ? n2 : n1).replace(",", "."));
+        var mult = unit.indexOf("hodin") === 0 ? 3600 : (unit.indexOf("sekund") === 0 ? 1 : 60);
+        seconds = Math.round(v * mult);
+      }
+      if (!seconds) return match;
+      var label = recipeTitle + " · " + match;
+      return '<button type="button" class="timer-btn" data-sec="' + seconds +
+        '" data-label="' + esc(label) + '" aria-label="Spustit časovač na ' + esc(match) + '">' +
+        '<span class="ticon" aria-hidden="true">◷</span>' + match + "</button>";
+    });
+  }
+
+  /* ---------- detail receptu ---------- */
+  function renderNotFound(id) {
+    document.title = "Recept nenalezen · Piškotův průvodce vařením";
+    app.innerHTML =
+      '<div class="sheet"><div class="notfound">' +
+        "<h1>Recept nenalezen</h1>" +
+        "<p>Recept " + esc(id) + " v kuchařce není. Možná je v odkazu překlep.</p>" +
+        '<a class="btn" href="#/">Zpět na seznam receptů</a>' +
+      "</div></div>";
+  }
+
+  function renderRecipe(id) {
+    var i = recipes.findIndex(function (r) { return r.id === id; });
+    if (i < 0) { renderNotFound(id); return; }
+    var r = recipes[i];
+    document.title = r.title + " · Piškotův průvodce vařením";
+
+    var done = loadJSON("kucharka:done:" + r.id, { ing: [], steps: [] });
+    if (!done || !Array.isArray(done.ing) || !Array.isArray(done.steps)) done = { ing: [], steps: [] };
+    function saveDone() { saveJSON("kucharka:done:" + r.id, done); }
+
+    var facts = (r.facts || []).map(function (f) {
+      return "<li>" + esc(f[0]) + " <b>" + esc(f[1]) + "</b></li>";
+    }).join("");
+
+    var ingIndex = 0;
+    var ing = (r.ingredients || []).map(function (g) {
+      var items = (g.items || []).map(function (t) {
+        var idx = ingIndex++;
+        var checked = done.ing.indexOf(idx) !== -1;
+        return '<li class="' + (checked ? "done" : "") + '"><label>' +
+          '<input type="checkbox" class="ing-check" data-i="' + idx + '"' + (checked ? " checked" : "") + ">" +
+          '<span class="ing-text" data-original="' + esc(t) + '">' + scaleIngredient(t, 1) + "</span>" +
+          "</label></li>";
+      }).join("");
+      return (g.group ? '<div class="group">' + esc(g.group) + "</div>" : "") +
+        '<ul class="ing">' + items + "</ul>";
+    }).join("");
+
+    var steps = '<ol class="steps">' + (r.steps || []).map(function (t, idx) {
+      var isDone = done.steps.indexOf(idx) !== -1;
+      return '<li class="' + (isDone ? "done" : "") + '" data-i="' + idx +
+        '" tabindex="0" role="button" aria-pressed="' + isDone +
+        '" aria-label="Krok ' + (idx + 1) + (isDone ? ", hotovo" : "") + '">' +
+        '<span class="step-text">' + stepHtml(t, r.title) + "</span>" +
+        '<span class="check" aria-hidden="true">✓</span></li>';
+    }).join("") + "</ol>";
+
+    var tail = "";
+    if (r.tip) tail += "<section><h2>Tip &amp; variace</h2><p class=\"tip\">" + esc(r.tip) + "</p></section>";
+    if (r.nutrition) tail += '<div class="nutri-wrap"><h3>Výživové hodnoty</h3><p class="nutri">' + esc(r.nutrition) + "</p></div>";
+
+    var porce = parsePorce(r);
+    var scaler;
+    if (porce) {
+      scaler =
+        '<div class="scaler">' +
+          '<span class="s-lbl">Přepočítat na:</span>' +
+          '<button type="button" class="step-btn" id="porceMinus" aria-label="Snížit počet porcí">−</button>' +
+          '<span class="s-val" id="porceVal">' + esc(porceLabel(porce.base, porce.unit)) + "</span>" +
+          '<button type="button" class="step-btn" id="porcePlus" aria-label="Zvýšit počet porcí">+</button>' +
+          '<button type="button" class="btn s-reset" id="porceReset" hidden>Původní množství</button>' +
+          '<p class="s-note">Množství v ingrediencích se přepočítá, text postupu zůstává původní.</p>' +
+        "</div>";
+    } else {
+      scaler =
+        '<div class="scaler">' +
+          '<span class="s-lbl">Množství:</span>' +
+          '<button type="button" class="mult-btn" data-mult="0.5" aria-pressed="false">½×</button>' +
+          '<button type="button" class="mult-btn" data-mult="1" aria-pressed="true">1×</button>' +
+          '<button type="button" class="mult-btn" data-mult="2" aria-pressed="false">2×</button>' +
+          '<p class="s-note">Množství v ingrediencích se přepočítá, text postupu zůstává původní.</p>' +
+        "</div>";
+    }
+
+    var cat = catKey(r);
+    var kicker = '<p class="kicker">Recept ' + esc(r.id) +
+      (r.category ? ' · <a href="#/" id="catLink" title="Zobrazit recepty z kategorie ' + esc(catLabel(cat)) + '">' + esc(r.category) + "</a>" : "") +
+      "</p>";
+
+    var prev = recipes[i - 1], next = recipes[i + 1];
+    var pager = '<nav class="pager">' +
+      (prev ? '<a href="#/recept/' + encodeURIComponent(prev.id) + '">← ' + esc(prev.title) + "</a>" : "<span></span>") +
+      '<a class="mid" href="#/" id="allLink">Všechny recepty</a>' +
+      (next ? '<a href="#/recept/' + encodeURIComponent(next.id) + '">' + esc(next.title) + " →</a>" : "<span></span>") +
+      "</nav>";
+
+    app.innerHTML =
+      '<article class="sheet recipe' + (cookMode ? " cooking" : "") + '" id="recipeArticle">' +
+        '<div class="side">' +
+          kicker +
+          "<h1>" + esc(r.title) + "</h1>" +
+          '<div class="detail-actions">' +
+            '<button type="button" class="fav-btn" id="favBtn" aria-pressed="' + isFav(r.id) +
+              '" aria-label="' + (isFav(r.id) ? "Odebrat z oblíbených" : "Přidat do oblíbených") +
+              '" title="Oblíbený recept">' + (isFav(r.id) ? "♥" : "♡") + "</button>" +
+            '<button type="button" class="btn cook-btn" id="cookBtn" aria-pressed="' + cookMode + '">Režim vaření</button>' +
+          "</div>" +
+          '<div class="photo-wrap" id="photoWrap"><img class="photo" alt="' + esc(r.title) + '" hidden></div>' +
+          (facts ? '<ul class="facts">' + facts + "</ul>" : "") +
+        "</div>" +
+        '<div class="body">' +
+          "<section><h2>Ingredience</h2>" + scaler + ing + "</section>" +
+          "<section><h2>Postup</h2>" +
+            '<p class="steps-hint">Kliknutím na krok ho označíš jako hotový. Čas v postupu spustí časovač.</p>' +
+            steps +
+            '<button type="button" class="btn reset-done" id="resetDone">Zrušit odškrtnutí</button>' +
+          "</section>" +
+          tail +
+        "</div>" +
+      "</article>" + pager;
+
+    loadPhoto(app.querySelector(".photo"), r, function () {
+      var wrap = document.getElementById("photoWrap");
+      if (wrap) wrap.remove();
+    });
+
+    var catLink = document.getElementById("catLink");
+    if (catLink) catLink.addEventListener("click", function () {
+      state.cat = cat; state.quick = false; state.query = "";
+      q.value = ""; paintSearchClear();
+    });
+    document.getElementById("allLink").addEventListener("click", clearFilters);
+
+    var favBtn = document.getElementById("favBtn");
+    favBtn.addEventListener("click", function () {
+      var on = toggleFav(r.id);
+      favBtn.setAttribute("aria-pressed", on);
+      favBtn.setAttribute("aria-label", on ? "Odebrat z oblíbených" : "Přidat do oblíbených");
+      favBtn.textContent = on ? "♥" : "♡";
+    });
+
+    var cookBtn = document.getElementById("cookBtn");
+    cookBtn.addEventListener("click", function () {
+      cookMode = !cookMode;
+      saveJSON("kucharka:cookmode", cookMode);
+      cookBtn.setAttribute("aria-pressed", cookMode);
+      document.getElementById("recipeArticle").classList.toggle("cooking", cookMode);
+    });
+
+    /* odškrtávání ingrediencí */
+    Array.prototype.forEach.call(app.querySelectorAll(".ing-check"), function (box) {
+      box.addEventListener("change", function () {
+        var idx = +box.getAttribute("data-i");
+        var pos = done.ing.indexOf(idx);
+        if (box.checked && pos === -1) done.ing.push(idx);
+        if (!box.checked && pos !== -1) done.ing.splice(pos, 1);
+        box.closest("li").classList.toggle("done", box.checked);
+        saveDone();
+      });
+    });
+
+    /* odškrtávání kroků */
+    function toggleStep(li) {
+      var idx = +li.getAttribute("data-i");
+      var pos = done.steps.indexOf(idx);
+      var nowDone = pos === -1;
+      if (nowDone) done.steps.push(idx); else done.steps.splice(pos, 1);
+      li.classList.toggle("done", nowDone);
+      li.setAttribute("aria-pressed", nowDone);
+      li.setAttribute("aria-label", "Krok " + (idx + 1) + (nowDone ? ", hotovo" : ""));
+      saveDone();
+    }
+    Array.prototype.forEach.call(app.querySelectorAll("ol.steps li"), function (li) {
+      li.addEventListener("click", function (e) {
+        if (e.target.closest(".timer-btn")) return;
+        toggleStep(li);
+      });
+      li.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest(".timer-btn")) return;
+          e.preventDefault();
+          toggleStep(li);
+        }
+      });
+    });
+    document.getElementById("resetDone").addEventListener("click", function () {
+      done = { ing: [], steps: [] };
+      saveDone();
+      Array.prototype.forEach.call(app.querySelectorAll(".ing-check"), function (box) {
+        box.checked = false;
+        box.closest("li").classList.remove("done");
+      });
+      Array.prototype.forEach.call(app.querySelectorAll("ol.steps li"), function (li) {
+        li.classList.remove("done");
+        li.setAttribute("aria-pressed", "false");
+      });
+    });
+
+    /* časovače */
+    Array.prototype.forEach.call(app.querySelectorAll(".timer-btn"), function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        startTimer(+btn.getAttribute("data-sec"), btn.getAttribute("data-label"));
+      });
+    });
+
+    /* přepočet porcí */
+    var ingTexts = app.querySelectorAll(".ing-text");
+    function applyFactor(factor) {
+      Array.prototype.forEach.call(ingTexts, function (span) {
+        span.innerHTML = scaleIngredient(span.getAttribute("data-original"), factor);
+      });
+    }
+    if (porce) {
+      var current = porce.base;
+      var step = porce.base >= 3 ? 1 : 0.5;
+      var valEl = document.getElementById("porceVal");
+      var minusBtn = document.getElementById("porceMinus");
+      var plusBtn = document.getElementById("porcePlus");
+      var resetBtn = document.getElementById("porceReset");
+      function paintPorce() {
+        valEl.textContent = porceLabel(current, porce.unit);
+        minusBtn.disabled = current <= step;
+        plusBtn.disabled = current >= porce.base * 4;
+        resetBtn.hidden = current === porce.base;
+        applyFactor(current / porce.base);
+      }
+      minusBtn.addEventListener("click", function () {
+        current = Math.max(step, Math.round((current - step) * 10) / 10);
+        paintPorce();
+      });
+      plusBtn.addEventListener("click", function () {
+        current = Math.min(porce.base * 4, Math.round((current + step) * 10) / 10);
+        paintPorce();
+      });
+      resetBtn.addEventListener("click", function () {
+        current = porce.base;
+        paintPorce();
+      });
+    } else {
+      Array.prototype.forEach.call(app.querySelectorAll(".mult-btn"), function (btn) {
+        btn.addEventListener("click", function () {
+          Array.prototype.forEach.call(app.querySelectorAll(".mult-btn"), function (b) {
+            b.setAttribute("aria-pressed", b === btn);
+          });
+          applyFactor(parseFloat(btn.getAttribute("data-mult")));
+        });
+      });
+    }
+  }
+
+  /* ---------- časovač (lišta dole) ---------- */
+  var timerBar = document.getElementById("timerBar");
+  var timerLabel = document.getElementById("timerLabel");
+  var timerTime = document.getElementById("timerTime");
+  var timerPause = document.getElementById("timerPause");
+  var timerPlus = document.getElementById("timerPlus");
+  var timerCancel = document.getElementById("timerCancel");
+  var timerProgress = document.getElementById("timerProgress");
+  var timer = null; /* {total, endAt, remaining, running, interval} */
+  var audioCtx = null;
+
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.ceil(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var mm = h ? String(m).padStart(2, "0") : String(m);
+    return (h ? h + ":" : "") + mm + ":" + String(s).padStart(2, "0");
+  }
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+  }
+  function beep() {
+    ensureAudio();
+    if (!audioCtx) return;
+    [0, 0.35, 0.7].forEach(function (delay) {
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      var t0 = audioCtx.currentTime + delay;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.3);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.32);
+    });
+  }
+  function paintTimer() {
+    if (!timer) return;
+    var remaining = timer.running ? (timer.endAt - Date.now()) / 1000 : timer.remaining;
+    timerTime.textContent = fmtClock(remaining);
+    var pct = timer.total > 0 ? Math.max(0, Math.min(100, (remaining / timer.total) * 100)) : 0;
+    timerProgress.style.width = pct + "%";
+  }
+  function finishTimer() {
+    if (!timer) return;
+    clearInterval(timer.interval);
+    timer.running = false;
+    timer.remaining = 0;
+    timerBar.classList.add("done");
+    timerLabel.textContent = "Hotovo! " + timer.label;
+    timerTime.textContent = "0:00";
+    timerProgress.style.width = "0%";
+    timerPause.hidden = true;
+    timerPlus.hidden = true;
+    timerCancel.textContent = "Zavřít";
+    beep();
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+  }
+  function startTimer(seconds, label) {
+    ensureAudio();
+    if (timer) clearInterval(timer.interval);
+    timer = {
+      total: seconds,
+      label: label || "Časovač",
+      endAt: Date.now() + seconds * 1000,
+      remaining: seconds,
+      running: true,
+      interval: null
+    };
+    timerBar.hidden = false;
+    timerBar.classList.remove("done");
+    document.body.classList.add("has-timer");
+    timerLabel.textContent = timer.label;
+    timerPause.hidden = false;
+    timerPlus.hidden = false;
+    timerPause.textContent = "Pauza";
+    timerCancel.textContent = "Zrušit";
+    paintTimer();
+    timer.interval = setInterval(function () {
+      paintTimer();
+      if (timer && timer.running && timer.endAt - Date.now() <= 0) finishTimer();
+    }, 250);
+  }
+  timerPause.addEventListener("click", function () {
+    if (!timer) return;
+    if (timer.running) {
+      timer.remaining = Math.max(0, (timer.endAt - Date.now()) / 1000);
+      timer.running = false;
+      timerPause.textContent = "Pokračovat";
+    } else {
+      timer.endAt = Date.now() + timer.remaining * 1000;
+      timer.running = true;
+      timerPause.textContent = "Pauza";
+      ensureAudio();
+    }
+    paintTimer();
+  });
+  timerPlus.addEventListener("click", function () {
+    if (!timer) return;
+    timer.total += 60;
+    if (timer.running) timer.endAt += 60000;
+    else timer.remaining += 60;
+    paintTimer();
+  });
+  timerCancel.addEventListener("click", function () {
+    if (timer) clearInterval(timer.interval);
+    timer = null;
+    timerBar.hidden = true;
+    document.body.classList.remove("has-timer");
+  });
+
+  /* ---------- router ---------- */
+  function route() {
+    var hash = location.hash || "#/";
+    var m = hash.match(/^#\/recept\/(.+)$/);
+    if (m) {
+      renderRecipe(decodeURIComponent(m[1]));
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (/^#\/strana\/\d+$/.test(hash)) {
+      /* staré stránkování už neexistuje – všechny recepty jsou na jedné stránce */
+      try { history.replaceState(null, "", "#/"); } catch (e) { location.hash = "#/"; }
+    }
+    renderHome();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- hledání v hlavičce ---------- */
+  function paintSearchClear() { qClear.hidden = !q.value; }
+  q.addEventListener("input", function () {
+    state.query = q.value;
+    paintSearchClear();
+    if (location.hash && location.hash !== "#/") location.hash = "#/";
+    else renderHome();
+  });
+  qClear.addEventListener("click", function () {
+    q.value = "";
+    state.query = "";
+    paintSearchClear();
+    if (location.hash && location.hash !== "#/") location.hash = "#/";
+    else renderHome();
+    q.focus();
+  });
+  document.getElementById("brand").addEventListener("click", clearFilters);
+  paintSearchClear();
+
+  /* ---------- tmavý režim ---------- */
+  var themeBtn = document.getElementById("theme");
+  var root = document.documentElement;
+  function paintTheme() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    themeBtn.textContent = dark ? "☀︎ Světlý" : "☾ Tmavý";
+    themeBtn.setAttribute("aria-label", dark ? "Přepnout na světlý režim" : "Přepnout na tmavý režim");
+  }
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+    var m = location.hash.match(/^#\/recept\/(.+)$/);
+    if (!m) return;
+    var id = decodeURIComponent(m[1]);
+    var i = recipes.findIndex(function (r) { return r.id === id; });
+    if (e.key === "ArrowLeft" && recipes[i - 1]) location.hash = "#/recept/" + encodeURIComponent(recipes[i - 1].id);
+    if (e.key === "ArrowRight" && recipes[i + 1]) location.hash = "#/recept/" + encodeURIComponent(recipes[i + 1].id);
+  });
+
+  /* ---------- nezhasínání obrazovky (Screen Wake Lock) ---------- */
+  var wakeBox = document.getElementById("wake");
+  var wakeLabel = document.getElementById("wakeLabel");
+  var wakeText = document.getElementById("wakeText");
+  var wakeLock = null;
+  var wakeWanted = false;
+  var supported = "wakeLock" in navigator;
+
+  function storeWake(v) { try { localStorage.setItem("wake", v ? "1" : "0"); } catch (e) {} }
+  function storedWake() { try { return localStorage.getItem("wake") === "1"; } catch (e) { return false; } }
+  function flashWake(msg) {
+    wakeText.textContent = msg;
+    setTimeout(function () { wakeText.textContent = "Obrazovka zapnutá"; }, 3000);
+  }
+  function acquireWake() {
+    return navigator.wakeLock.request("screen").then(function (l) {
+      wakeLock = l;
+      l.addEventListener("release", function () { if (wakeLock === l) wakeLock = null; });
+      return true;
+    }).catch(function () { return false; });
+  }
+  function releaseWake() {
+    if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+  }
+
+  if (!supported) {
+    wakeBox.disabled = true;
+    wakeLabel.classList.add("off");
+    wakeLabel.title = "Tento prohlížeč nezhasínání obrazovky nepodporuje";
+  } else {
+    wakeBox.addEventListener("change", function () {
+      if (wakeBox.checked) {
+        wakeWanted = true;
+        acquireWake().then(function (ok) {
+          if (ok) storeWake(true);
+          else { wakeWanted = false; wakeBox.checked = false; storeWake(false); flashWake("Nepodařilo se"); }
+        });
+      } else {
+        wakeWanted = false; storeWake(false); releaseWake();
+      }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (wakeWanted && !wakeLock && document.visibilityState === "visible") acquireWake();
+    });
+    if (storedWake()) {
+      wakeWanted = true;
+      acquireWake().then(function (ok) {
+        if (ok) wakeBox.checked = true; else wakeWanted = false;
+      });
+    }
+  }
+
+  /* pomocné funkce zpřístupněné pro ověření v konzoli */
+  window.KucharkaUtils = {
+    scaleIngredient: scaleIngredient,
+    totalMinutes: totalMinutes,
+    matchesQuery: matchesQuery,
+    queryTokens: queryTokens,
+    stepHtml: stepHtml,
+    parsePorce: parsePorce
+  };
+
+  route();
+}
+
+startKucharka();
+</script>
+</body>
+</html>
